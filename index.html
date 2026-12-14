@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DJ [Votre nom] — Tarifs et prestations</title>
-<meta name="claude:search" content="Page d'accueil d'un DJ pour mariages, bals, banquets et entreprises, Fond noir avec un disque vinyle dessiné, titres en serif élégant et accent doré. On y lit le parcours, les formules et tarifs, les médias, les avis clients, une FAQ et le contact ; un mode édition permet de modifier les textes, ajouter des formules et déposer ses photos.">
+<title>DJ — Tarifs et prestations</title>
+<meta name="claude:search" content="Page d'accueil d'un DJ pour mariages, bals, banquets et entreprises, installable comme application de bureau. Fond noir avec un disque vinyle dessiné, titres en serif élégant et accent doré. On y lit le parcours, les formules et tarifs, les médias, les avis clients, une FAQ et le contact ; un mode édition permet de modifier les textes, ajouter des formules et déposer ses photos.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 /* VOICE: sobre, professionnel, nocturne. IDEA: la pochette de vinyle d'un DJ.
    PICTURE: un grand disque aux sillons fins derrière le titre. COLOUR: noir #0B0B0C, crème, accent doré.
@@ -27,41 +27,37 @@ h2{font-size:clamp(34px,4.5vw,48px)}
 section{border-top:1px solid var(--line)}
 .slot{position:relative;background:var(--card);color:#8A8780;display:flex;align-items:center;justify-content:center;font-size:14px;overflow:hidden;border:0;padding:0;width:100%;font-family:inherit}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media print{@page{size:A4;margin:0}html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar,#editbar,#note,.tools,.del,#add,#addrv{display:none!important}section,.card,figure{break-inside:avoid}.hero svg,#contact svg{display:none}.w{padding-inline:28px!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.bar{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);app-region:drag}
 .bar .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;min-height:64px}
+.app .bar .w{padding-left:92px}
 .logo{font-size:14px;font-weight:600;letter-spacing:.3em;text-transform:uppercase}
 .nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .nav a{color:var(--mute);text-decoration:none;padding:8px 0}
 .nav a:hover{color:var(--ink)}
-.tools{display:flex;gap:8px}
+.tools{display:flex;gap:8px;app-region:no-drag}
 .tools .btn{min-height:40px;padding:0 16px;font-size:11px}
+.nav,.logo{app-region:no-drag}
 </style>
 <header class="bar">
 <div class="w">
-<div class="logo" data-e>DJ [Votre nom]</div>
+<div class="logo">DJ PEP'S</div>
 <nav class="nav" aria-label="Sections">
-<a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a><a href="#medias">Médias</a><a href="#avis">Avis</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+<a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a>
 </nav>
 <div class="tools">
-<button class="btn" id="pdf">Enregistrer en PDF</button>
-<button class="btn" id="edit" aria-pressed="false" hidden>Modifier</button>
+
+
 </div>
 </div>
 </header>
 
-<div id="editbar" hidden style="position:sticky;top:64px;z-index:19;background:#1d1a14;border-bottom:1px solid #3b3224;font-size:14px">
-<div class="w" style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:10px">
-<span>Mode édition : cliquez sur un texte pour l'écrire, sur une case grise pour une photo, sur « Fichier vidéo » ou « Lien YouTube » pour une vidéo, sur YouTube / Instagram / TikTok pour changer le lien. Quand vous avez fini : « Télécharger la page finale », puis envoyez ce fichier sur GitHub.</span>
-<span style="display:flex;gap:8px"><span id="saved" style="color:var(--dim);align-self:center"></span><button class="btn" id="reset" style="min-height:36px;font-size:11px;padding:0 14px">Tout réinitialiser</button><button class="btn f" id="export" style="min-height:36px;font-size:11px;padding:0 14px">Télécharger la page finale</button><button class="btn" id="done" style="min-height:36px;font-size:11px;padding:0 14px">Terminer</button></span>
-</div>
-</div>
+
 
 <main id="page">
 
@@ -75,10 +71,10 @@ section{border-top:1px solid var(--line)}
 @media(max-width:700px){.hero svg{right:-45%;opacity:.55}}
 </style>
 <section class="hero">
-<svg id="vinyl" viewBox="0 0 500 500" aria-hidden="true"></svg>
+<svg id="vinyl" viewBox="0 0 500 500" aria-hidden="true"><circle cx="250" cy="250" r="248" fill="#111113"></circle><path d="M10 250a240 240 0 1 0 480 0a240 240 0 1 0 -480 0M14 250a236 236 0 1 0 472 0a236 236 0 1 0 -472 0M18 250a232 232 0 1 0 464 0a232 232 0 1 0 -464 0M22 250a228 228 0 1 0 456 0a228 228 0 1 0 -456 0M26 250a224 224 0 1 0 448 0a224 224 0 1 0 -448 0M30 250a220 220 0 1 0 440 0a220 220 0 1 0 -440 0M34 250a216 216 0 1 0 432 0a216 216 0 1 0 -432 0M38 250a212 212 0 1 0 424 0a212 212 0 1 0 -424 0M42 250a208 208 0 1 0 416 0a208 208 0 1 0 -416 0M46 250a204 204 0 1 0 408 0a204 204 0 1 0 -408 0M50 250a200 200 0 1 0 400 0a200 200 0 1 0 -400 0M54 250a196 196 0 1 0 392 0a196 196 0 1 0 -392 0M58 250a192 192 0 1 0 384 0a192 192 0 1 0 -384 0M62 250a188 188 0 1 0 376 0a188 188 0 1 0 -376 0M66 250a184 184 0 1 0 368 0a184 184 0 1 0 -368 0M70 250a180 180 0 1 0 360 0a180 180 0 1 0 -360 0M74 250a176 176 0 1 0 352 0a176 176 0 1 0 -352 0M78 250a172 172 0 1 0 344 0a172 172 0 1 0 -344 0M82 250a168 168 0 1 0 336 0a168 168 0 1 0 -336 0M86 250a164 164 0 1 0 328 0a164 164 0 1 0 -328 0M90 250a160 160 0 1 0 320 0a160 160 0 1 0 -320 0M94 250a156 156 0 1 0 312 0a156 156 0 1 0 -312 0M98 250a152 152 0 1 0 304 0a152 152 0 1 0 -304 0M102 250a148 148 0 1 0 296 0a148 148 0 1 0 -296 0M106 250a144 144 0 1 0 288 0a144 144 0 1 0 -288 0M110 250a140 140 0 1 0 280 0a140 140 0 1 0 -280 0M114 250a136 136 0 1 0 272 0a136 136 0 1 0 -272 0M118 250a132 132 0 1 0 264 0a132 132 0 1 0 -264 0M122 250a128 128 0 1 0 256 0a128 128 0 1 0 -256 0M126 250a124 124 0 1 0 248 0a124 124 0 1 0 -248 0M130 250a120 120 0 1 0 240 0a120 120 0 1 0 -240 0M134 250a116 116 0 1 0 232 0a116 116 0 1 0 -232 0M138 250a112 112 0 1 0 224 0a112 112 0 1 0 -224 0M142 250a108 108 0 1 0 216 0a108 108 0 1 0 -216 0M146 250a104 104 0 1 0 208 0a104 104 0 1 0 -208 0M150 250a100 100 0 1 0 200 0a100 100 0 1 0 -200 0M154 250a96 96 0 1 0 192 0a96 96 0 1 0 -192 0M158 250a92 92 0 1 0 184 0a92 92 0 1 0 -184 0M162 250a88 88 0 1 0 176 0a88 88 0 1 0 -176 0" fill="none" stroke="#1E1E21"></path><circle cx="250" cy="250" r="78" fill="none" stroke="#C8A96A" opacity=".6"></circle><circle cx="250" cy="250" r="74" fill="#141416"></circle><circle cx="250" cy="250" r="5" fill="#C8A96A"></circle></svg>
 <div class="w"><div class="t">
-<h1 data-e>L'ambiance musicale de vos événements, maîtrisée.</h1>
-<p class="p" data-e>[Présentez-vous en deux phrases : votre style, votre région et ce qui vous distingue.]</p>
+<h1>L'ambiance musicale de vos événements, maîtrisée.</h1>
+<p class="p">DJ généraliste à Gergy, 7 ans d'expérience dans l'animation et 4 ans de collaboration avec Team Anim.</p>
 <div style="display:flex;flex-wrap:wrap;gap:14px"><a class="btn f" href="#contact">Demander un devis</a><a class="btn" href="#tarifs">Voir les tarifs</a></div>
 </div></div>
 </section>
@@ -91,11 +87,11 @@ section{border-top:1px solid var(--line)}
 .stat span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 </style>
 <section class="stats">
-<svg id="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+<svg id="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4 43.5V76.5M12 34.7V85.3M20 36.0V84.0M28 32.4V87.6M36 21.8V98.2M44 19.6V100.4M52 29.3V90.7M60 35.3V84.7M68 31.2V88.8M76 30.6V89.4M84 39.6V80.4M92 44.0V76.0M100 35.2V84.8M108 26.2V93.8M116 27.4V92.6M124 27.5V92.5M132 16.6V103.4M140 6.4V113.6M148 9.6V110.4M156 17.0V103.0M164 15.9V104.1M172 14.2V105.8M180 25.0V95.0M188 40.5V79.5M196 45.4V74.6M204 44.3V75.7M212 51.3V68.7M220 41.8V78.2M228 42.3V77.7M236 51.7V68.3M244 50.5V69.5M252 47.8V72.2M260 49.3V70.7M268 45.9V74.1M276 46.0V74.0M284 46.3V73.7M292 38.7V81.3M300 39.5V80.5M308 34.7V85.3M316 19.7V100.3M324 9.7V110.3M332 12.6V107.4M340 15.2V104.8M348 9.2V110.8M356 7.2V112.8M364 18.3V101.7M372 29.9V90.1M380 30.2V89.8M388 29.0V91.0M396 37.5V82.5M404 45.9V74.1M412 41.2V78.8M420 31.9V88.1M428 32.4V87.6M436 36.8V83.2M444 31.5V88.5M452 22.7V97.3M460 25.9V94.1M468 37.6V82.4M476 42.3V77.7M484 41.7V78.3M492 50.6V69.4M500 36.4V83.6M508 28.2V91.8M516 30.3V89.7M524 27.8V92.2M532 18.4V101.6M540 17.2V102.8M548 27.8V92.2M556 34.4V85.6M564 30.5V89.5M572 29.8V90.2M580 38.4V81.6M588 42.4V77.6M596 33.2V86.8M604 24.1V95.9M612 25.2V94.8M620 25.8V94.2M628 15.7V104.3M636 6.6V113.4M644 11.1V108.9M652 20.0V100.0M660 20.2V99.8M668 19.5V100.5M676 30.9V89.1M684 46.7V73.3M692 51.6V68.4M700 49.9V70.1M708 47.8V72.2M716 37.6V82.4M724 38.9V81.1M732 48.7V71.3M740 50.9V69.1M748 45.1V74.9M756 46.2V73.8M764 49.6V70.4M772 50.3V69.7M780 41.4V78.6M788 33.3V86.7M796 34.0V86.0M804 29.6V90.4M812 15.3V104.7M820 6.3V113.7M828 10.5V109.5M836 14.5V105.5M844 9.9V110.1M852 9.0V111.0M860 21.0V99.0M868 33.2V86.8M876 33.6V86.4M884 32.1V87.9M892 40.2V79.8M900 48.2V71.8M908 43.1V76.9M916 33.5V86.5M924 34.0V86.0M932 38.9V81.1M940 34.3V85.7M948 26.4V93.6M956 30.6V89.4M964 43.4V76.6M972 48.9V71.1M980 48.7V71.3M988 46.3V73.7M996 29.7V90.3M1004 22.1V97.9M1012 25.3V94.7M1020 24.0V96.0M1028 15.8V104.2M1036 15.6V104.4M1044 26.9V93.1M1052 34.1V85.9M1060 30.4V89.6M1068 29.4V90.6M1076 37.7V82.3M1084 41.3V78.7M1092 31.8V88.2M1100 22.5V97.5M1108 23.8V96.2M1116 25.0V95.0M1124 15.9V104.1M1132 8.0V112.0M1140 13.7V106.3M1148 23.9V96.1M1156 25.4V94.6M1164 25.5V94.5M1172 37.3V82.7M1180 50.7V69.3M1188 46.1V73.9M1196 48.5V71.5" fill="none" stroke="#C8A96A" stroke-width="2"></path></svg>
 <div class="w">
-<div class="stat"><b data-e>[X] ans</b><span data-e>d'expérience</span></div>
-<div class="stat"><b data-e>[X]+</b><span data-e>événements animés</span></div>
-<div class="stat"><b data-e>[X] %</b><span data-e>de clients satisfaits</span></div>
+<div class="stat"><b>7 ans</b><span>d'expérience</span></div>
+<div class="stat"><b>100+</b><span>événements animés</span></div>
+<div class="stat"><b>100&nbsp;%</b><span>de clients satisfaits</span></div>
 </div>
 </section>
 
@@ -108,8 +104,8 @@ section{border-top:1px solid var(--line)}
 <section class="ev">
 <div class="w">
 <div class="k">Événements</div>
-<h2 data-e>Pour tous vos événements</h2>
-<div class="tags" data-e><span>Mariages</span><span>Bals</span><span>Banquets</span><span>Repas dansants</span><span>Thés dansants</span><span>Anniversaires</span><span>Fêtes de village</span><span>Soirées d'entreprise</span><span>Galas</span><span>Associations</span></div>
+<h2>Pour tous vos événements</h2>
+<div class="tags"><span>Mariages</span><span>Bals</span><span>Banquets</span><span>Anniversaires</span><span>Fêtes de village</span><span>Soirées d'entreprise</span><span>Associations</span></div>
 </div>
 </section>
 
@@ -124,15 +120,15 @@ section{border-top:1px solid var(--line)}
 </style>
 <section id="parcours">
 <div class="w">
-<button class="slot" data-slot="portrait" aria-label="Ajouter un portrait">Portrait aux platines</button>
+
 <div class="t">
 <div class="k">Parcours</div>
-<h2 data-e>Une expérience construite soirée après soirée.</h2>
-<p class="p" data-e>[Vos débuts, vos styles musicaux, vos résidences et dates marquantes.]</p>
-<div class="tl" data-e>
-<div><b>[Année]</b><span>[Débuts]</span></div>
-<div><b>[Année]</b><span>[Résidence ou étape importante]</span></div>
-<div><b>[Année]</b><span>[Lancement de l'activité événementielle]</span></div>
+<h2>Une expérience construite soirée après soirée.</h2>
+
+<div class="tl">
+<div><b>2020</b><span>Lancement de mon entreprise</span></div>
+<div><b>2024</b><span>Résidence au copacabanna Beaune en tant que light jockey</span></div>
+
 </div>
 </div>
 </div>
@@ -153,23 +149,23 @@ section{border-top:1px solid var(--line)}
 .card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
 .del{position:absolute;top:10px;right:10px;width:36px;height:36px;border:1px solid var(--line2);background:var(--bg);color:var(--mute);cursor:pointer;display:none;align-items:center;justify-content:center}
 .editing .del{display:flex}
-#add,#addrv{display:none;align-self:center}
-.editing #add,.editing #addrv{display:inline-flex}
+#add{display:none;align-self:center}
+.editing #add{display:inline-flex}
 </style>
 <section id="tarifs">
 <div class="w">
 <div class="hd">
 <div class="k">Prestations</div>
-<h2 data-e>Formules &amp; tarifs</h2>
-<p class="p" data-e>Sonorisation et éclairage inclus. Devis personnalisé sur simple demande.</p>
+<h2>Formules &amp; tarifs</h2>
+<p class="p">Sonorisation et éclairage inclus. Devis personnalisé sur simple demande.</p>
 </div>
 <div class="cards" id="cards">
-<div class="card"><button class="del" aria-label="Supprimer cette formule">✕</button><div class="n" data-e>Soirée privée</div><div class="pr" data-e>[Prix] €</div><div class="s" data-e>Anniversaires, fêtes privées · jusqu'à [X] h</div><hr><ul data-e><li>Sonorisation jusqu'à [X] invités</li><li>Éclairage d'ambiance</li><li>Playlist préparée ensemble</li></ul></div>
-<div class="card hi"><button class="del" aria-label="Supprimer cette formule">✕</button><div class="n" data-e>Mariage · Recommandé</div><div class="pr" data-e>[Prix] €</div><div class="s" data-e>Cérémonie, vin d'honneur et soirée</div><hr><ul data-e><li>Rendez-vous de préparation</li><li>Micro pour les discours</li><li>Ouverture de bal sur mesure</li><li>Sonorisation + éclairage + [option]</li></ul></div>
-<div class="card"><button class="del" aria-label="Supprimer cette formule">✕</button><div class="n" data-e>Entreprise · Bal · Banquet</div><div class="pr" data-e>Sur devis</div><div class="s" data-e>Soirées d'entreprise, bals, banquets, fêtes de village, repas dansants</div><hr><ul data-e><li>Ambiance adaptée à votre public</li><li>Sonorisation salle ou plein air</li><li>Micro pour discours et annonces</li><li>Facturation professionnelle</li></ul></div>
+<div class="card"><div class="n" style="">Soirée privée</div><div class="pr" style="">500 €</div><div class="s" style="">Anniversaires, fêtes privées</div><hr><ul style=""><li>Éclairage d'ambiance</li><li>Playlist préparée ensemble</li></ul></div>
+<div class="card hi"><div class="n" style="">Mariage · Recommandé</div><div class="pr" style="">900 €</div><div class="s" style="">Cérémonie, vin d'honneur et soirée</div><hr><ul style=""><li>Rendez-vous de préparation</li><li>Micro pour les discours</li><li>Ouverture de bal sur mesure</li><li>Sonorisation + éclairage</li></ul></div>
+<div class="card"><div class="n" style="">Entreprise · Bal · Banquet</div><div class="pr" style="">Sur devis</div><div class="s" style="">Soirées d'entreprise, bals, banquets, fêtes de village, repas dansants</div><hr><ul style=""><li>Ambiance adaptée à votre public</li><li>Sonorisation salle ou plein air</li><li>Micro pour discours et annonces</li><li>Facturation professionnelle</li></ul></div>
 </div>
-<button class="btn" id="add">+ Ajouter une formule</button>
-<p class="p" style="text-align:center;font-size:14px;color:var(--dim)" data-e>Déplacement au-delà de [X] km : [Prix] €/km · Heure supplémentaire : [Prix] €</p>
+
+
 </div>
 </section>
 
@@ -178,55 +174,22 @@ section{border-top:1px solid var(--line)}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
 .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
 .g2 .slot{aspect-ratio:16/9}.g4 .slot{aspect-ratio:1}
-.mi{position:relative}.mi .del{z-index:3}
-.slot iframe,.slot video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.vbtns{display:none;flex-wrap:wrap;gap:8px;margin-top:10px}.editing .vbtns{display:flex}
-.vbtns .btn,#addv,#addp{min-height:40px;font-size:11px;padding:0 14px}
-#addv,#addp{display:none;align-self:flex-start}.editing #addv,.editing #addp{display:inline-flex}
 .cap{font-size:14px;color:var(--mute);margin-top:10px}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .links .btn{min-height:46px;font-size:12px}
 </style>
-<section id="medias">
-<div class="w">
-<div style="display:flex;flex-direction:column;gap:14px"><div class="k">Médias</div><h2 data-e>En images</h2></div>
-<div class="g2">
-<div><button class="slot" data-slot="v1">Vidéo 1</button><div class="cap" data-e>[Mariage, juin 2026]</div></div>
-<div><button class="slot" data-slot="v2">Vidéo 2</button><div class="cap" data-e>[Soirée d'entreprise]</div></div>
-</div>
-<button class="btn" id="addv">+ Ajouter une vidéo</button>
-<div class="links"><span style="font-size:14px;color:var(--dim);margin-right:6px">Plus de vidéos :</span><a class="btn" href="https://www.youtube.com/">YouTube</a><a class="btn" href="https://www.instagram.com/">Instagram</a><a class="btn" href="https://www.tiktok.com/">TikTok</a></div>
-<div class="g4">
-<button class="slot" data-slot="p1" aria-label="Ajouter la photo 1">Photo 1</button>
-<button class="slot" data-slot="p2" aria-label="Ajouter la photo 2">Photo 2</button>
-<button class="slot" data-slot="p3" aria-label="Ajouter la photo 3">Photo 3</button>
-<button class="slot" data-slot="p4" aria-label="Ajouter la photo 4">Photo 4</button>
-</div>
-<button class="btn" id="addp">+ Ajouter une photo</button>
-</div>
-</section>
+
 
 <style>
 #avis{background:var(--bg2)}
 #avis .w{padding-block:110px;display:flex;flex-direction:column;gap:44px}
 .rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.rv figure{position:relative;margin:0;padding:38px 30px;border:1px solid var(--line2);display:flex;flex-direction:column;gap:20px}
+.rv figure{margin:0;padding:38px 30px;border:1px solid var(--line2);display:flex;flex-direction:column;gap:20px}
 .rv blockquote{margin:0;font:500 22px/1.45 'Cormorant Garamond',serif}
 .rv figcaption{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
 .q{font:500 60px/.6 'Cormorant Garamond',serif;color:var(--acc)}
 </style>
-<section id="avis">
-<div class="w">
-<div class="hd"><div class="k">Avis clients</div><h2 data-e>Ils m'ont fait confiance</h2></div>
-<div class="rv">
-<figure><button class="del" aria-label="Supprimer cet avis">✕</button><div class="q" aria-hidden="true">“</div><blockquote data-e>[Collez ici l'avis de votre client n°1.]</blockquote><figcaption data-e>[Prénom] · [Événement, mois année]</figcaption></figure>
-<figure><button class="del" aria-label="Supprimer cet avis">✕</button><div class="q" aria-hidden="true">“</div><blockquote data-e>[Collez ici l'avis de votre client n°2.]</blockquote><figcaption data-e>[Prénom] · [Événement, mois année]</figcaption></figure>
-<figure><button class="del" aria-label="Supprimer cet avis">✕</button><div class="q" aria-hidden="true">“</div><blockquote data-e>[Collez ici l'avis de votre client n°3.]</blockquote><figcaption data-e>[Prénom] · [Événement, mois année]</figcaption></figure>
-</div>
-<p class="p" style="text-align:center;font-size:14px;color:var(--dim)" data-e>Note Google : [X,X]/5 · [XX] avis</p>
-<button class="btn" id="addrv">+ Ajouter un avis</button>
-</div>
-</section>
+
 
 <style>
 #faq .w{padding-block:110px;display:flex;flex-wrap:wrap;gap:56px}
@@ -236,19 +199,7 @@ details{border-bottom:1px solid var(--line2)}
 summary{cursor:pointer;padding:22px 0;font-size:18px;font-weight:500}
 details p{margin:0;padding:0 0 22px;color:var(--mute)}
 </style>
-<section id="faq">
-<div class="w">
-<div class="l"><div class="k">Questions fréquentes</div><h2 data-e>Tout ce qu'il faut savoir</h2><p class="p" data-e>Une autre question ? Écrivez-moi, je réponds sous 24 h.</p></div>
-<div class="r">
-<details><summary data-e>Quel matériel apportez-vous ?</summary><p data-e>[Sonorisation adaptée au nombre d'invités, éclairage, micro sans fil… précisez votre matériel.]</p></details>
-<details><summary data-e>Peut-on choisir la musique ?</summary><p data-e>[Comment vous construisez la playlist avec vos clients : rendez-vous, liste d'envies, titres à éviter.]</p></details>
-<details><summary data-e>Combien de temps à l'avance faut-il réserver ?</summary><p data-e>[Ex. : 6 à 12 mois pour un mariage en été, quelques semaines pour une soirée privée.]</p></details>
-<details><summary data-e>Faut-il verser un acompte ?</summary><p data-e>[Montant ou pourcentage de l'acompte et modalités de paiement du solde.]</p></details>
-<details><summary data-e>Vous déplacez-vous loin ?</summary><p data-e>[Votre zone d'intervention et le calcul des frais de déplacement.]</p></details>
-<details><summary data-e>Êtes-vous assuré ?</summary><p data-e>[Assurance responsabilité civile professionnelle, statut, facturation.]</p></details>
-</div>
-</div>
-</section>
+
 
 <style>
 #contact{position:relative;overflow:hidden}
@@ -258,170 +209,23 @@ details p{margin:0;padding:0 0 22px;color:var(--mute)}
 .co{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;color:var(--mute);font-size:15px}
 </style>
 <section id="contact">
-<svg id="vinyl2" viewBox="0 0 500 500" aria-hidden="true"></svg>
+<svg id="vinyl2" viewBox="0 0 500 500" aria-hidden="true"><path d="M10 250a240 240 0 1 0 480 0a240 240 0 1 0 -480 0M14 250a236 236 0 1 0 472 0a236 236 0 1 0 -472 0M18 250a232 232 0 1 0 464 0a232 232 0 1 0 -464 0M22 250a228 228 0 1 0 456 0a228 228 0 1 0 -456 0M26 250a224 224 0 1 0 448 0a224 224 0 1 0 -448 0M30 250a220 220 0 1 0 440 0a220 220 0 1 0 -440 0M34 250a216 216 0 1 0 432 0a216 216 0 1 0 -432 0M38 250a212 212 0 1 0 424 0a212 212 0 1 0 -424 0M42 250a208 208 0 1 0 416 0a208 208 0 1 0 -416 0M46 250a204 204 0 1 0 408 0a204 204 0 1 0 -408 0M50 250a200 200 0 1 0 400 0a200 200 0 1 0 -400 0M54 250a196 196 0 1 0 392 0a196 196 0 1 0 -392 0M58 250a192 192 0 1 0 384 0a192 192 0 1 0 -384 0M62 250a188 188 0 1 0 376 0a188 188 0 1 0 -376 0M66 250a184 184 0 1 0 368 0a184 184 0 1 0 -368 0M70 250a180 180 0 1 0 360 0a180 180 0 1 0 -360 0M74 250a176 176 0 1 0 352 0a176 176 0 1 0 -352 0M78 250a172 172 0 1 0 344 0a172 172 0 1 0 -344 0M82 250a168 168 0 1 0 336 0a168 168 0 1 0 -336 0M86 250a164 164 0 1 0 328 0a164 164 0 1 0 -328 0M90 250a160 160 0 1 0 320 0a160 160 0 1 0 -320 0M94 250a156 156 0 1 0 312 0a156 156 0 1 0 -312 0M98 250a152 152 0 1 0 304 0a152 152 0 1 0 -304 0M102 250a148 148 0 1 0 296 0a148 148 0 1 0 -296 0M106 250a144 144 0 1 0 288 0a144 144 0 1 0 -288 0M110 250a140 140 0 1 0 280 0a140 140 0 1 0 -280 0M114 250a136 136 0 1 0 272 0a136 136 0 1 0 -272 0M118 250a132 132 0 1 0 264 0a132 132 0 1 0 -264 0M122 250a128 128 0 1 0 256 0a128 128 0 1 0 -256 0M126 250a124 124 0 1 0 248 0a124 124 0 1 0 -248 0M130 250a120 120 0 1 0 240 0a120 120 0 1 0 -240 0M134 250a116 116 0 1 0 232 0a116 116 0 1 0 -232 0M138 250a112 112 0 1 0 224 0a112 112 0 1 0 -224 0M142 250a108 108 0 1 0 216 0a108 108 0 1 0 -216 0M146 250a104 104 0 1 0 208 0a104 104 0 1 0 -208 0M150 250a100 100 0 1 0 200 0a100 100 0 1 0 -200 0M154 250a96 96 0 1 0 192 0a96 96 0 1 0 -192 0M158 250a92 92 0 1 0 184 0a92 92 0 1 0 -184 0M162 250a88 88 0 1 0 176 0a88 88 0 1 0 -176 0" fill="none" stroke="#1A1A1D"></path></svg>
 <div class="w">
 <div class="k">Contact</div>
-<h2 data-e>Parlons de votre événement.</h2>
-<p class="p" style="max-width:520px" data-e>Indiquez la date, le lieu et le type d'événement : réponse sous 24 h avec un devis détaillé.</p>
-<a class="btn f" id="mail" href="mailto:votre@email.fr">Demander un devis</a>
-<div class="co" data-e><span>[06 XX XX XX XX]</span><span>[votre@email.fr]</span><span>Instagram [@compte]</span></div>
+<h2>Parlons de votre événement.</h2>
+<p class="p" style="max-width:520px">Indiquez la date, le lieu et le type d'événement : réponse sous 24 h avec un devis détaillé.</p>
+<a class="btn f" id="mail" href="mailto:epsbaptiste@yahoo.fr">Demander un devis</a>
+<div class="co"><span>0629263688</span><span>epsbaptiste@yahoo.fr</span></div>
 </div>
 </section>
 
-<footer style="padding:26px 20px;text-align:center;font-size:12px;letter-spacing:.12em;color:#8A8780;border-top:1px solid var(--line)" data-e>© 2026 DJ [Votre nom] · SIRET [numéro]</footer>
+<footer style="padding:26px 20px;text-align:center;font-size:12px;letter-spacing:.12em;color:#8A8780;border-top:1px solid var(--line)">© 2026 DJ PEP'S</footer>
 </main>
 
-<input type="file" id="pick" accept="image/png,image/jpeg,image/webp" hidden>
-<input type="file" id="vpick" accept="video/mp4,video/webm,video/quicktime" hidden>
-<div id="note" role="status" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1a14;border:1px solid #3b3224;padding:12px 18px;font-size:14px;display:none;z-index:30;max-width:90vw"></div>
 
-<script>
-{
-const $=s=>document.querySelector(s), page=$('#page'), KEY='dj-page-v1', IMG='dj-img-v1:', MED='dj-media-v1', VID='dj-vid-v1:';
-const SEL1='[data-e]:not(.card [data-e]):not(.rv [data-e])', SEL2=SEL1+':not(.g2 [data-e])';
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const note=t=>{const n=$('#note');n.textContent=t;n.style.display='block';clearTimeout(note.t);note.t=setTimeout(()=>n.style.display='none',6000)};
 
-/* Drawings */
-let g='';for(let r=240;r>84;r-=4)g+=`M${250-r} 250a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
-$('#vinyl').innerHTML=`<circle cx="250" cy="250" r="248" fill="#111113"/><path d="${g}" fill="none" stroke="#1E1E21"/><circle cx="250" cy="250" r="78" fill="none" stroke="#C8A96A" opacity=".6"/><circle cx="250" cy="250" r="74" fill="#141416"/><circle cx="250" cy="250" r="5" fill="#C8A96A"/>`;
-$('#vinyl2').innerHTML=`<path d="${g}" fill="none" stroke="#1A1A1D"/>`;
-let w='';for(let x=4;x<1200;x+=8){const h=8+Math.abs(Math.sin(x*.013)*30+Math.sin(x*.051)*14+Math.sin(x*.19)*6);w+=`M${x} ${(60-h).toFixed(1)}V${(60+h).toFixed(1)}`}
-$('#wave').innerHTML=`<path d="${w}" fill="none" stroke="#C8A96A" stroke-width="2"/>`;
 
-/* Restore saved text and cards */
-const saved=store.get(KEY);
-if(saved){try{const d=JSON.parse(saved);if(d.cards)$('#cards').innerHTML=d.cards;if(d.rv)$('.rv').innerHTML=d.rv;if(d.links)$('.links').innerHTML=d.links;document.querySelectorAll(d.ver===2?SEL2:SEL1).forEach((el,i)=>{if(d.t&&d.t[i]!=null)el.innerHTML=d.t[i]})}catch(e){}}
-const fillSlots=()=>document.querySelectorAll('[data-slot]').forEach(b=>{const src=store.get(IMG+b.dataset.slot);b.querySelector('img')?.remove();if(src&&src.startsWith('data:image/')){const im=new Image();im.alt='';im.src=src;b.appendChild(im)}});
-fillSlots();
 
-let editing=false;
-/* Médias : vidéos (fichier ou YouTube) et photos, en nombre libre */
-const db=()=>new Promise((ok,ko)=>{try{const r=indexedDB.open('dj-videos',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}catch(e){ko(e)}});
-const idb=(mode,fn)=>db().then(d=>new Promise((ok,ko)=>{const t=d.transaction('v',mode),q=fn(t.objectStore('v'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)}));
-let med;try{med=JSON.parse(store.get(MED)||'null')}catch(e){med=null}
-if(!med||!med.v){med={v:[...document.querySelectorAll('.g2>div')].map((w,i)=>({id:'v'+(i+1),cap:w.querySelector('.cap').innerText})),p:['p1','p2','p3','p4']}}
-const getV=id=>{try{return JSON.parse(store.get(VID+id)||'null')}catch(e){return null}};
-const urls={};
-const editable=el=>{if(editing){el.contentEditable='true';el.style.outline='1px dashed rgba(200,169,106,.45)';el.style.outlineOffset='4px'}};
-const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
-const fillVideo=async(box,id)=>{box.replaceChildren();const v=getV(id);
- if(v&&v.yt){const f=mk('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.yt;f.title='Vidéo YouTube';f.loading='lazy';f.allowFullscreen=true;f.allow='encrypted-media; picture-in-picture; fullscreen';box.appendChild(f);return}
- if(v&&v.file){try{const b=await idb('readonly',st=>st.get(id));if(b){urls[id]&&URL.revokeObjectURL(urls[id]);urls[id]=URL.createObjectURL(b);const x=mk('video');x.controls=true;x.preload='metadata';x.playsInline=true;x.src=urls[id];x.dataset.file=v.file;box.appendChild(x);return}}catch(e){}}
- box.textContent=editing?'Ajoutez une vidéo ci-dessous':'Vidéo à venir'};
-const renderMedia=()=>{
- const g2=$('.g2');g2.replaceChildren();
- med.v.forEach(x=>{const w=mk('div','mi');w.dataset.id=x.id;w.dataset.k='v';
-  const del=mk('button','del','✕');del.setAttribute('aria-label','Supprimer cette vidéo');
-  const box=mk('div','slot');box.dataset.vslot=x.id;
-  const bt=mk('div','vbtns');const b1=mk('button','btn','Fichier vidéo');b1.dataset.vf=x.id;const b2=mk('button','btn','Lien YouTube');b2.dataset.vy=x.id;bt.append(b1,b2);
-  const cap=mk('div','cap',x.cap||'');cap.dataset.c='';editable(cap);
-  w.append(del,box,bt,cap);g2.appendChild(w);fillVideo(box,x.id)});
- const g4=$('.g4');g4.replaceChildren();
- med.p.forEach((id,i)=>{const w=mk('div','mi');w.dataset.id=id;w.dataset.k='p';
-  const del=mk('button','del','✕');del.setAttribute('aria-label','Supprimer cette photo');
-  const b=mk('button','slot','Photo '+(i+1));b.dataset.slot=id;b.setAttribute('aria-label','Ajouter une photo');
-  w.append(del,b);g4.appendChild(w)});
- fillSlots()};
-const saveMedia=()=>{document.querySelectorAll('.g2 .mi').forEach(m=>{const x=med.v.find(y=>y.id===m.dataset.id);if(x)x.cap=m.querySelector('.cap').innerText});store.set(MED,JSON.stringify(med))};
-renderMedia();
-const removeMedia=(id,k)=>{if(k==='v'){med.v=med.v.filter(x=>x.id!==id);store.del(VID+id);idb('readwrite',st=>st.delete(id)).catch(()=>{})}else{med.p=med.p.filter(x=>x!==id);store.del(IMG+id)}renderMedia()};
-const newId=k=>k+Date.now().toString(36);
-let vTarget=null;
-page.addEventListener('click',e=>{
- const f=e.target.closest('[data-vf]'),y=e.target.closest('[data-vy]');
- if(f){vTarget=f.dataset.vf;$('#vpick').value='';$('#vpick').click()}
- if(y){const id=y.dataset.vy,u=prompt('Collez le lien de votre vidéo YouTube :');if(!u)return;
-  const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);if(!m){note("Ce lien n'est pas un lien YouTube reconnu.");return}
-  store.set(VID+id,JSON.stringify({yt:m[1]}));idb('readwrite',st=>st.delete(id)).catch(()=>{});fillVideo(document.querySelector('[data-vslot="'+id+'"]'),id);note('Vidéo YouTube ajoutée.')}});
-$('#vpick').onchange=async()=>{const file=$('#vpick').files[0];if(!file||!vTarget)return;const id=vTarget;
- try{await idb('readwrite',st=>st.put(file,id));store.set(VID+id,JSON.stringify({file:file.name}));fillVideo(document.querySelector('[data-vslot="'+id+'"]'),id);
-  const mb=file.size/1048576;note(mb>100?'Vidéo ajoutée, mais trop lourde pour GitHub (plus de 100 Mo) : préférez un lien YouTube.':mb>25?'Vidéo ajoutée. Plus de 25 Mo : sur GitHub, envoyez-la avec GitHub Desktop, ou utilisez plutôt un lien YouTube.':'Vidéo ajoutée.')}
- catch(e){note("Impossible d'enregistrer cette vidéo dans ce navigateur.")}};
-$('#addv').onclick=()=>{med.v.push({id:newId('v'),cap:'[Titre de la vidéo]'});renderMedia();saveMedia()};
-$('#addp').onclick=()=>{med.p.push(newId('p'));renderMedia();saveMedia()};
 
-/* Mail */
-const fixMail=()=>{const m=(document.querySelector('.co')?.textContent||'').match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);if(m)$('#mail').href='mailto:'+m[0]};
-fixMail();
 
-/* Le bouton Modifier n'apparaît que sur votre ordinateur (fichier local) ou avec #edit dans l'adresse */
-const showEdit=()=>{$('#edit').hidden=!(location.protocol==='file:'||location.hash==='#edit')};
-showEdit();addEventListener('hashchange',showEdit);
-
-/* Edit mode */
-const setEdit=on=>{editing=on;document.body.classList.toggle('editing',on);$('#editbar').hidden=!on;$('#edit').setAttribute('aria-pressed',on);$('#edit').textContent=on?'Terminer':'Modifier';
- document.querySelectorAll('[data-e],[data-c]').forEach(el=>{el.contentEditable=on?'true':'false';el.style.outline=on?'1px dashed rgba(200,169,106,.45)':'';el.style.outlineOffset=on?'4px':''});if(!on)save()};
-const cleanRv=()=>{const c=$('.rv').cloneNode(true);c.querySelectorAll('[contenteditable]').forEach(el=>{el.removeAttribute('contenteditable');el.style.outline='';el.style.outlineOffset=''});return c.innerHTML};
-const save=()=>{saveMedia();const t=[...document.querySelectorAll(SEL2)].map(el=>el.innerHTML);
- const c=$('#cards').cloneNode(true);c.querySelectorAll('[contenteditable]').forEach(el=>{el.removeAttribute('contenteditable');el.style.outline='';el.style.outlineOffset=''});
- fixMail();const ok=store.set(KEY,JSON.stringify({ver:2,t,cards:c.innerHTML,rv:cleanRv(),links:$('.links').innerHTML}));$('#saved').textContent=ok?'Enregistré':'Enregistrement impossible ici'};
-let tm;page.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(save,600)});
-$('#edit').onclick=()=>setEdit(!editing);$('#done').onclick=()=>setEdit(false);
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(!editing||!a||a.closest('.bar'))return;e.preventDefault();
- if(a.closest('.links')){const u=prompt('Adresse du lien, commençant par https:// (laissez vide pour retirer ce bouton) :',/^https:\/\/www\.[a-z]+\.com\/?$/.test(a.href)?'https://':a.href);if(u===null)return;
-  if(u.trim()==='')a.remove();else if(/^https:\/\//.test(u.trim())){a.href=u.trim();save()}else note('Le lien doit commencer par https://')}},true);
-document.addEventListener('click',e=>{if(editing&&e.target.matches('summary'))e.preventDefault()});
-
-/* Formulas */
-$('#add').onclick=()=>{const d=document.createElement('div');d.className='card';
- d.innerHTML=`<button class="del" aria-label="Supprimer cette formule">✕</button><div class="n" data-e>Nouvelle formule</div><div class="pr" data-e>[Prix] €</div><div class="s" data-e>[Pour quel événement]</div><hr><ul data-e><li>[Inclus 1]</li><li>[Inclus 2]</li><li>[Inclus 3]</li></ul>`;
- $('#cards').appendChild(d);d.querySelectorAll('[data-e]').forEach(el=>{el.contentEditable='true';el.style.outline='1px dashed rgba(200,169,106,.45)';el.style.outlineOffset='4px'});d.querySelector('.n').focus();save()};
-let pendingDel=null;
-page.addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;
- if(pendingDel===b){const it=b.closest('.card,figure,.mi');pendingDel=null;if(it.classList.contains('mi'))removeMedia(it.dataset.id,it.dataset.k);else it.remove();save();note('Supprimé.')}
- else{pendingDel=b;b.textContent='Sûr ?';b.style.width='auto';b.style.padding='0 10px';setTimeout(()=>{if(pendingDel===b){pendingDel=null;b.textContent='✕';b.style.width='';b.style.padding=''}},3000)}});
-$('#addrv').onclick=()=>{const f=document.createElement('figure');
- f.innerHTML='<button class="del" aria-label="Supprimer cet avis">✕</button><div class="q" aria-hidden="true">“</div><blockquote data-e>[Écrivez ici l\'avis de votre client.]</blockquote><figcaption data-e>[Prénom] · [Événement, mois année]</figcaption>';
- $('.rv').appendChild(f);f.querySelectorAll('[data-e]').forEach(el=>{el.contentEditable='true';el.style.outline='1px dashed rgba(200,169,106,.45)';el.style.outlineOffset='4px'});f.querySelector('blockquote').focus();save()};
-
-/* Photos */
-let target=null;
-document.addEventListener('click',e=>{const s=e.target.closest('[data-slot]');if(!s)return;if(!editing){if(!s.querySelector('img'))note('Cliquez sur « Modifier » pour ajouter vos photos.');return}target=s;$('#pick').value='';$('#pick').click()});
-$('#pick').onchange=()=>{const f=$('#pick').files[0];if(!f||!target)return;const im=new Image(),u=URL.createObjectURL(f);
- im.onload=()=>{const m=1400,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-  const data=c.toDataURL('image/jpeg',.82);if(store.set(IMG+target.dataset.slot,data)){fillSlots();note('Photo enregistrée.')}else note("Plus de place pour enregistrer cette photo : essayez une image plus petite.")};
- im.onerror=()=>note("Cette image n'a pas pu être lue.");im.src=u};
-
-/* PDF */
-let reopen=[];
-addEventListener('beforeprint',()=>{reopen=[...document.querySelectorAll('details:not([open])')];reopen.forEach(d=>d.open=true)});
-addEventListener('afterprint',()=>{reopen.forEach(d=>d.open=false);reopen=[]});
-$('#pdf').onclick=()=>{if(editing)setEdit(false);window.print()};
-
-/* Export */
-let warned=false;
-$('#export').onclick=()=>{
- setEdit(false);fixMail();
- const left=(page.innerText.match(/\[[^\]\n]{1,60}\]/g)||[]).length;
- if(left&&!warned){warned=true;note('Il reste '+left+' champ(s) entre crochets, comme [Prix]. Cliquez encore pour télécharger quand même.');setEdit(true);return}
- warned=false;
- const c=document.documentElement.cloneNode(true);
- c.querySelectorAll('script,#editbar,#note,#pick,#vpick,#edit,.del,#add,#addrv,#addv,#addp,.vbtns').forEach(e=>e.remove());
- c.querySelectorAll('[contenteditable]').forEach(e=>{e.removeAttribute('contenteditable');e.style.outline='';e.style.outlineOffset=''});
- c.querySelectorAll('[style=""]').forEach(e=>e.removeAttribute('style'));
- c.querySelectorAll('[data-e]').forEach(e=>e.removeAttribute('data-e'));c.querySelectorAll('[data-c]').forEach(e=>e.removeAttribute('data-c'));
- const vfiles=[];
- c.querySelectorAll('.g2 .mi').forEach(m=>{const box=m.querySelector('.slot');const v=box.querySelector('video');
-  if(v){const n=v.dataset.file||'';vfiles.push(n);v.setAttribute('src','videos/'+encodeURIComponent(n));v.removeAttribute('data-file')}
-  else if(!box.querySelector('iframe'))m.remove();box.removeAttribute('data-vslot')});
- c.querySelectorAll('.g2 video').forEach(v=>{v.setAttribute('controls','');v.setAttribute('playsinline','');v.setAttribute('preload','metadata')});
- c.querySelectorAll('.g4 .mi').forEach(m=>{if(!m.querySelector('img'))m.remove()});
- c.querySelectorAll('.mi').forEach(m=>{m.removeAttribute('data-id');m.removeAttribute('data-k')});
- c.querySelectorAll('button.slot').forEach(b=>{if(!b.querySelector('img')){const w=b.parentElement;b.remove();if(w&&w.children.length<=1&&!w.querySelector('.slot')&&w.classList.length===0)w.remove()}else{const d=document.createElement('div');d.className=b.className;d.innerHTML=b.innerHTML;b.replaceWith(d)}});
- c.querySelectorAll('.g2,.g4').forEach(g=>{if(!g.querySelector('.slot'))g.remove()});
- c.querySelector('body').classList.remove('editing');
- const pb=c.querySelector('#pdf');if(pb){pb.setAttribute('onclick','window.print()');pb.removeAttribute('id')}
- c.querySelectorAll('details').forEach(d=>d.removeAttribute('open'));
- const html='<!DOCTYPE html>\n'+c.outerHTML;
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();
- note(vfiles.length?'« index.html » téléchargé. Sur GitHub, mettez aussi dans un dossier « videos » : '+vfiles.join(', '):'Fichier « index.html » téléchargé : envoyez-le sur GitHub.')};
-
-/* Reset (two clicks) */
-let armed=false;$('#reset').onclick=()=>{if(!armed){armed=true;$('#reset').textContent='Cliquez encore pour confirmer';setTimeout(()=>{armed=false;$('#reset').textContent='Tout réinitialiser'},4000);return}
- store.del(KEY);store.del(MED);document.querySelectorAll('[data-slot]').forEach(b=>store.del(IMG+b.dataset.slot));med.v.forEach(x=>store.del(VID+x.id));
- try{indexedDB.deleteDatabase('dj-videos')}catch(e){}location.reload()};
-}
-</script>
-</body>
-</html>
+</body></html>
