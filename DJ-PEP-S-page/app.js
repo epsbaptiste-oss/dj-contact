@@ -1,6 +1,7 @@
 (function a2hs(root){
   const b=root.querySelector('.home'),p=root.querySelector('.help');let ev;
   const sh=root.querySelector('.share'),m=root.querySelector('.sent');
+  const re=root.querySelector('.reload');if(re)re.onclick=()=>location.replace(location.pathname+'?v='+Date.now());
   sh.onclick=async()=>{
     const link=location.href.split('#')[0],say=t=>{m.textContent=t;m.hidden=false};
     if(navigator.share){try{await navigator.share({title:document.title,url:link});return}catch(e){if(e.name==='AbortError')return}}

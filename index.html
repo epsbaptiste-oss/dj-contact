@@ -115,8 +115,21 @@ section{border-top:1px solid var(--line)}
 #parcours .slot{flex:1 1 360px;aspect-ratio:4/5;width:auto}
 #parcours .t{flex:1 1 440px;display:flex;flex-direction:column;gap:22px}
 .tl{border-top:1px solid var(--line)}
-.tl div{display:flex;gap:28px;padding:16px 0;border-bottom:1px solid var(--line)}
-.tl b{width:64px;flex:none;font-weight:500;color:var(--acc)}
+.tl div{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-content:start;column-gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl b{grid-column:1;grid-row:1;font-weight:500;color:var(--acc)}
+.tl span{grid-column:2;min-width:0;overflow-wrap:anywhere}
+.rm{grid-column:3;grid-row:1;width:36px;height:36px;border:1px solid var(--line2);background:var(--bg);color:var(--mute);cursor:pointer}
+#addtl{display:none;align-self:flex-start;margin-top:16px}
+.editing #addtl{display:inline-flex}
+#addph{display:none;align-self:flex-start}.editing #addph{display:inline-flex}
+#vform{display:none;flex-wrap:wrap;gap:12px}.editing #vform{display:flex}
+#vurl{flex:1 1 260px;min-width:0;min-height:50px;padding:0 14px;background:var(--card);color:var(--ink);border:1px solid var(--line2);font:15px Manrope,sans-serif}
+#vids{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+#vids:empty{display:none}
+.vid{position:relative}.vid>a{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line2);color:var(--acc);text-decoration:none;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.ps{position:absolute;top:8px;right:8px;z-index:2;min-width:36px;height:36px;padding:0 10px;display:none;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line2);color:var(--mute);cursor:pointer}
+.editing .ps{display:flex}
 </style>
 <section id="parcours">
 <div class="w">
@@ -127,9 +140,10 @@ section{border-top:1px solid var(--line)}
 
 <div class="tl">
 <div><b>2020</b><span>Lancement de mon entreprise</span></div>
-<div><b>2024</b><span>Résidence au copacabanna Beaune en tant que light jockey</span></div>
-
+<div><b>2020-2023</b><span>Prestations Mariage, Conscrit, Anniversaire, Bal populaire,&nbsp;</span><span>Mix au RDV bar Chalon sur Saone</span></div>
+<div><b>2024</b><span>Résidence au copacabana Beaune en tant que light jockey,&nbsp;</span><span>Résidence la voile Chalon sur saone afterworks et soirées dansantes</span></div>
 </div>
+
 </div>
 </div>
 </section>
@@ -240,4 +254,5 @@ details p{margin:0;padding:0 0 22px;color:var(--mute)}
 
 
 
+<button type="button" onclick="location.replace(location.pathname+'?v='+Date.now())" style="position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #C8A96A;background:#141416;color:#ECE9E2;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer">↻ Actualiser</button>
 </body></html>
