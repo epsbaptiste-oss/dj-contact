@@ -29,7 +29,7 @@ section{border-top:1px solid var(--line)}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-</head>
+<style>[data-masque]{display:none!important}</style></head>
 <body>
 
 <style>
@@ -48,7 +48,7 @@ section{border-top:1px solid var(--line)}
 <div class="w">
 <a href="#" class="brandlogo" aria-label="Haut de page" style="display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-decoration:none"><img src="logo.png" alt="" width="46" height="47" style="height:46px;width:auto;display:block"><span class="logo">DJ PEP'S</span></a>
 <nav class="nav" aria-label="Sections">
-<a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a><a href="#avis">Avis</a><a href="#contact">Contact</a>
+<a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a><a href="#medias" data-masque="1">Médias</a><a href="#avis">Avis</a><a href="#faq" data-masque="1">FAQ</a><a href="#contact">Contact</a>
 </nav>
 <div class="tools">
 
@@ -133,16 +133,16 @@ section{border-top:1px solid var(--line)}
 </style>
 <section id="parcours">
 <div class="w">
-
+<button class="slot" data-slot="portrait" aria-label="Ajouter un portrait" data-masque="1">Portrait aux platines</button>
 <div class="t">
 <div class="k">Parcours</div>
 <h2>Une expérience construite soirée après soirée.</h2>
-
+<p class="p" data-masque="1">[Vos débuts, vos styles musicaux, vos résidences et dates marquantes.]</p>
 <div class="tl">
 <div><b>2020</b><span>-Lancement de mon entreprise</span></div>
 <div><b>2020-2023</b><span>- Prestations Mariage, Conscrit, Anniversaire, Bal populaire,&nbsp;</span><span><br></span><span>- Mix au RDV bar Chalon sur Saone</span></div>
 <div><b>2024</b><span>- Résidence au copacabana Beaune en tant que light jockey</span><span><br></span><span>- Résidence la voile Chalon sur saone afterworks et soirées dansantes</span></div>
-</div>
+<div data-masque="1"><b>2025-2026</b><span><br></span></div></div>
 
 </div>
 </div>
@@ -174,12 +174,12 @@ section{border-top:1px solid var(--line)}
 <p class="p">Sonorisation et éclairage inclus. Devis personnalisé sur simple demande.</p>
 </div>
 <div class="cards" id="cards">
-<div class="card"><div class="n" style="">Soirée privée</div><div class="pr" style="">500 €</div><div class="s" style="">Anniversaires, fêtes privées</div><hr><ul style=""><li>Éclairage d'ambiance</li><li>Playlist préparée ensemble</li></ul></div>
+<div class="card"><div class="n" style="">Soirée privée</div><div class="pr" style="">500 €</div><div class="s" style="">Anniversaires, fêtes privées</div><hr><ul style=""><li data-masque="1">Sonorisation jusqu'à [X] invités</li><li>Éclairage d'ambiance</li><li>Playlist préparée ensemble</li></ul></div>
 <div class="card hi"><div class="n" style="">Mariage · Recommandé</div><div class="pr" style="">900 €</div><div class="s" style="">Cérémonie, vin d'honneur et soirée</div><hr><ul style=""><li>Rendez-vous de préparation</li><li>Micro pour les discours</li><li>Ouverture de bal sur mesure</li><li>Sonorisation + éclairage</li></ul></div>
 <div class="card"><div class="n" style="">Entreprise · Bal · Banquet</div><div class="pr" style="">Sur devis</div><div class="s" style="">Soirées d'entreprise, bals, banquets, fêtes de village, repas dansants</div><hr><ul style=""><li>Ambiance adaptée à votre public</li><li>Sonorisation salle ou plein air</li><li>Micro pour discours et annonces</li><li>Facturation professionnelle</li></ul></div>
 </div>
 
-
+<p class="p" style="text-align:center;font-size:14px;color:var(--dim)" data-masque="1">Déplacement au-delà de [X] km : [Prix] €/km · Heure supplémentaire : [Prix] €</p>
 </div>
 </section>
 
@@ -192,7 +192,25 @@ section{border-top:1px solid var(--line)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .links .btn{min-height:46px;font-size:12px}
 </style>
+<section id="medias" data-masque="1">
+<div class="w">
+<div style="display:flex;flex-direction:column;gap:14px"><div class="k">Médias</div><h2>En images</h2></div>
+<div class="g2" data-masque="1">
+<div data-masque="1" data-need="img"><button class="slot" data-slot="v1" aria-label="Ajouter l'aperçu de la vidéo 1" data-masque="1">Vidéo 1 (aperçu)</button><div class="cap">[Mariage, juin 2026]</div></div>
+<div data-masque="1" data-need="img"><button class="slot" data-slot="v2" aria-label="Ajouter l'aperçu de la vidéo 2" data-masque="1">Vidéo 2 (aperçu)</button><div class="cap">[Soirée d'entreprise]</div></div>
+</div>
+<div class="g2" id="vids" data-masque="1"></div>
 
+<div class="links" data-masque="1"><span style="font-size:14px;color:var(--dim);margin-right:6px">Plus de vidéos :</span><a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener" data-masque="1">YouTube</a><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener" data-masque="1">Instagram</a><a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener" data-masque="1">TikTok</a></div>
+<div class="g4" data-masque="1">
+<button class="slot" data-slot="p1" aria-label="Ajouter la photo 1" data-masque="1">Photo 1</button>
+<button class="slot" data-slot="p2" aria-label="Ajouter la photo 2" data-masque="1">Photo 2</button>
+<button class="slot" data-slot="p3" aria-label="Ajouter la photo 3" data-masque="1">Photo 3</button>
+<button class="slot" data-slot="p4" aria-label="Ajouter la photo 4" data-masque="1">Photo 4</button>
+</div>
+
+</div>
+</section>
 
 <style>
 #avis{background:var(--bg2)}
@@ -207,11 +225,11 @@ section{border-top:1px solid var(--line)}
 <div class="w">
 <div class="hd"><div class="k">Avis clients</div><h2>Ils m'ont fait confiance</h2></div>
 <div class="rv">
-
-
-
+<figure data-masque="1"><div class="q" aria-hidden="true">“</div><blockquote>[Collez ici l'avis de votre client n°1.]</blockquote><figcaption>[Prénom] · [Événement, mois année]</figcaption></figure>
+<figure data-masque="1"><div class="q" aria-hidden="true">“</div><blockquote>[Collez ici l'avis de votre client n°2.]</blockquote><figcaption>[Prénom] · [Événement, mois année]</figcaption></figure>
+<figure data-masque="1"><div class="q" aria-hidden="true">“</div><blockquote>[Collez ici l'avis de votre client n°3.]</blockquote><figcaption>[Prénom] · [Événement, mois année]</figcaption></figure>
 </div>
-
+<p class="p" style="text-align:center;font-size:14px;color:var(--dim)" data-masque="1">Note Google : [X,X]/5 · [XX] avis</p>
 <p id="gwrap" style="text-align:center;margin:0"><a id="gavis" class="btn f" target="_blank" rel="noopener" href="https://g.page/r/CaumLkjWE5LKECE/review">Voir mes avis Google</a></p>
 </div>
 </section>
@@ -224,7 +242,19 @@ details{border-bottom:1px solid var(--line2)}
 summary{cursor:pointer;padding:22px 0;font-size:18px;font-weight:500}
 details p{margin:0;padding:0 0 22px;color:var(--mute)}
 </style>
-
+<section id="faq" data-masque="1">
+<div class="w">
+<div class="l"><div class="k">Questions fréquentes</div><h2>Tout ce qu'il faut savoir</h2><p class="p">Une autre question ? Écrivez-moi, je réponds sous 24 h.</p></div>
+<div class="r">
+<details data-masque="1"><summary>Quel matériel apportez-vous ?</summary><p>[Sonorisation adaptée au nombre d'invités, éclairage, micro sans fil… précisez votre matériel.]</p></details>
+<details data-masque="1"><summary>Peut-on choisir la musique ?</summary><p>[Comment vous construisez la playlist avec vos clients : rendez-vous, liste d'envies, titres à éviter.]</p></details>
+<details data-masque="1"><summary>Combien de temps à l'avance faut-il réserver ?</summary><p>[Ex. : 6 à 12 mois pour un mariage en été, quelques semaines pour une soirée privée.]</p></details>
+<details data-masque="1"><summary>Faut-il verser un acompte ?</summary><p>[Montant ou pourcentage de l'acompte et modalités de paiement du solde.]</p></details>
+<details data-masque="1"><summary>Vous déplacez-vous loin ?</summary><p>[Votre zone d'intervention et le calcul des frais de déplacement.]</p></details>
+<details data-masque="1"><summary>Êtes-vous assuré ?</summary><p>[Assurance responsabilité civile professionnelle, statut, facturation.]</p></details>
+</div>
+</div>
+</section>
 
 <style>
 #contact{position:relative;overflow:hidden}
@@ -240,7 +270,7 @@ details p{margin:0;padding:0 0 22px;color:var(--mute)}
 <h2>Parlons de votre événement.</h2>
 <p class="p" style="max-width:520px">Indiquez la date, le lieu et le type d'événement : réponse sous 24 h avec un devis détaillé.</p>
 <div style="display:flex;flex-wrap:wrap;gap:14px"><a class="btn f" id="devis" href="https://epsbaptiste-oss.github.io/dj-contact/devis/" target="_blank" rel="noopener">Remplir ma demande de devis</a><a class="btn" id="mail" href="mailto:epsbaptiste@yahoo.fr">Écrire un e-mail</a></div>
-<div class="co"><span>0629263688</span><span>epsbaptiste@yahoo.fr</span></div>
+<div class="co"><span>0629263688</span><span>epsbaptiste@yahoo.fr</span><span data-masque="1">Instagram [@compte]</span></div>
 </div>
 </section>
 
