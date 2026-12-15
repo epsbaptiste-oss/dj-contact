@@ -110,7 +110,8 @@ section{border-top:1px solid var(--line)}
 <div class="w">
 <div class="k">Événements</div>
 <h2>Pour tous vos événements</h2>
-<div class="tags"><span>Mariages</span><span>Bals</span><span>Banquets</span><span>Anniversaires</span><span>Fêtes de village</span><span>Soirées d'entreprise</span><span>Associations</span></div>
+<div class="tags"><span>Mariages</span><span>Bals</span><span>Banquets</span><span>Karaoké</span><span>Anniversaires</span><span>Fêtes de village</span><span>Soirées d'entreprise</span><span>Associations</span></div>
+<button type="button" class="btn" id="addtag">+ Ajouter une case</button>
 </div>
 </section>
 
@@ -124,6 +125,8 @@ section{border-top:1px solid var(--line)}
 .tl b{grid-column:1;grid-row:1;font-weight:500;color:var(--acc)}
 .tl span{grid-column:2;min-width:0;overflow-wrap:anywhere}
 .rm{grid-column:3;grid-row:1;width:36px;height:36px;border:1px solid var(--line2);background:var(--bg);color:var(--mute);cursor:pointer}
+#addtag{display:none;margin-top:18px}.editing #addtag{display:inline-flex}
+.tags .rm{grid-column:auto;grid-row:auto;width:24px;height:24px;margin-left:8px;padding:0;font-size:12px}
 #addtl{display:none;align-self:flex-start;margin-top:16px}
 .editing #addtl{display:inline-flex}
 #addph{display:none;align-self:flex-start}.editing #addph{display:inline-flex}
