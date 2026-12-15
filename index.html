@@ -31,6 +31,11 @@ section{border-top:1px solid var(--line)}
 </style>
 <style>[data-masque]{display:none!important}</style></head>
 <body>
+<style>
+#fmt .fb{min-height:34px;min-width:34px;padding:0 9px;background:none;border:1px solid #3b3224;color:var(--ink);font:13px Manrope,sans-serif;cursor:pointer}
+#fmt .fb:hover{border-color:var(--acc)}#fmt select.fb{background:#1d1a14}
+#fmt .fc{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute)}#fmt .fc input{width:30px;height:28px;padding:0;border:1px solid #3b3224;background:none}
+</style>
 
 <style>
 .bar{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);app-region:drag}
@@ -48,7 +53,7 @@ section{border-top:1px solid var(--line)}
 <div class="w">
 <a href="#" class="brandlogo" aria-label="Haut de page" style="display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-decoration:none"><img src="logo.png" alt="" width="46" height="47" style="height:46px;width:auto;display:block"><span class="logo">DJ PEP'S</span></a>
 <nav class="nav" aria-label="Sections">
-<a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a><a href="#medias" data-masque="1">Médias</a><a href="#avis">Avis</a><a href="#faq" data-masque="1">FAQ</a><a href="#contact">Contact</a>
+<a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a><a href="#medias">Médias</a><a href="#avis">Avis</a><a href="#faq" data-masque="1">FAQ</a><a href="#contact">Contact</a>
 </nav>
 <div class="tools">
 
@@ -192,7 +197,7 @@ section{border-top:1px solid var(--line)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .links .btn{min-height:46px;font-size:12px}
 </style>
-<section id="medias" data-masque="1">
+<section id="medias">
 <div class="w">
 <div style="display:flex;flex-direction:column;gap:14px"><div class="k">Médias</div><h2>En images</h2></div>
 <div class="g2" data-masque="1">
@@ -202,9 +207,9 @@ section{border-top:1px solid var(--line)}
 <div class="g2" id="vids" data-masque="1"></div>
 
 <div class="links" data-masque="1"><span style="font-size:14px;color:var(--dim);margin-right:6px">Plus de vidéos :</span><a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener" data-masque="1">YouTube</a><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener" data-masque="1">Instagram</a><a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener" data-masque="1">TikTok</a></div>
-<div class="g4" data-masque="1">
-<button class="slot" data-slot="p1" aria-label="Ajouter la photo 1" data-masque="1">Photo 1</button>
-<button class="slot" data-slot="p2" aria-label="Ajouter la photo 2" data-masque="1">Photo 2</button>
+<div class="g4">
+<button class="slot" data-slot="p1" aria-label="Ajouter la photo 1">Photo 1<img alt="" src="photos/eaff9f295604.jpg"></button>
+<button class="slot" data-slot="p2" aria-label="Ajouter la photo 2">Photo 2<img alt="" src="photos/98f7475b8d67.jpg"></button>
 <button class="slot" data-slot="p3" aria-label="Ajouter la photo 3" data-masque="1">Photo 3</button>
 <button class="slot" data-slot="p4" aria-label="Ajouter la photo 4" data-masque="1">Photo 4</button>
 </div>
