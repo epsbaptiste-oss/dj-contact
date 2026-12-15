@@ -1,5 +1,13 @@
 (function a2hs(root){
   const b=root.querySelector('.home'),p=root.querySelector('.help');let ev;
+  const ac=root.querySelector('[data-contact]');
+  if(ac&&/Android/i.test(navigator.userAgent)){ac.addEventListener('click',e=>{
+    try{const c=JSON.parse(ac.dataset.contact);
+      const x=Object.keys(c).filter(k=>c[k]).map(k=>'S.'+k+'='+encodeURIComponent(c[k])).join(';');
+      e.preventDefault();
+      location.href='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;'+x+';S.browser_fallback_url='+encodeURIComponent(new URL('contact.vcf',location.href).href)+';end';
+    }catch(_){}
+  })}
   const sh=root.querySelector('.share'),m=root.querySelector('.sent');
   sh.onclick=async()=>{
     const link=location.href.split('#')[0],say=t=>{m.textContent=t;m.hidden=false};
