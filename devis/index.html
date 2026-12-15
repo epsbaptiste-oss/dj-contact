@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demande de devis · DJ PEP'S</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--card:#161618;--line:#222225;--line2:#2A2A2E;--ink:#EDEBE6;--mute:#B5B2AB;--dim:#9C9991;--acc:#C8A96A;--err:#E8877B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.w{max-width:860px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:32px 72px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,60px)}
+h2{font-size:clamp(26px,4vw,32px);margin-bottom:6px}
+.k{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.lead{color:var(--mute);margin:14px 0 0;max-width:620px}
+.back{display:inline-block;margin-bottom:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+fieldset{border:0;border-top:1px solid var(--line);margin:36px 0 0;padding:28px 0 0}
+legend{padding:0;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--dim);font-size:14px;margin:0 0 18px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g .wide{grid-column:1/-1}
+label.f span{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+label.f em{font-style:normal;color:var(--acc)}
+input,select,textarea{width:100%;font:16px/1.4 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:0;padding:12px 14px;min-height:50px}
+textarea{min-height:96px;resize:vertical}
+select{appearance:auto}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input[aria-invalid="true"]{border-color:var(--err)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;min-height:0;width:100%;height:100%;cursor:pointer}
+.chip span{display:block;padding:10px 14px;border:1px solid var(--line2);background:var(--card);color:var(--mute);font-size:14px;min-height:44px;line-height:1.5}
+.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:#0B0B0C;font-weight:600}
+.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.rows{display:grid;gap:10px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:8px}
+.row.r2{grid-template-columns:repeat(2,minmax(0,1fr)) 44px}
+.row button{min-height:50px;background:none;border:1px solid var(--line2);color:var(--mute);cursor:pointer;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:600 13px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid #3A3A3E;color:var(--ink);background:none;cursor:pointer;text-decoration:none}
+.btn.f{background:var(--acc);border-color:var(--acc);color:#0B0B0C}
+.btn:focus-visible,.row button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#err{color:var(--err);margin:18px 0 0;min-height:1.5em}
+#msg{color:var(--mute);margin:12px 0 0}
+.fine{color:var(--dim);font-size:13px;margin-top:28px}
+@media (max-width:560px){
+  .g{grid-template-columns:1fr}
+  .row,.row.r2{grid-template-columns:1fr 44px}
+  .row input{grid-column:1}
+  .row button{grid-column:2;grid-row:1/span 3}
+  .row.r2 button{grid-row:1/span 2}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="w">
+<a class="back" href="../#contact">← Retour à la page DJ PEP'S</a>
+<div class="k">Demande de devis</div>
+<h1>Parlons de votre événement.</h1>
+<p class="lead">Remplissez ce qui vous est utile, en 5 minutes. Seuls le type d'événement, la date et un moyen de vous joindre sont indispensables : le reste peut se compléter plus tard avec moi. Vous recevrez une réponse avec un devis détaillé.</p>
+
+<form id="f" novalidate autocomplete="on">
+
+<fieldset>
+<legend><h2>Votre événement</h2></legend>
+<div class="g">
+<label class="f"><span>Type d'événement <em>*</em></span><select id="type" data-k="type"><option>Mariage</option><option>Anniversaire</option><option>Baptême</option><option>Communion</option><option>Fiançailles</option><option>Soirée d'entreprise</option><option>Bal / Banquet</option><option>Fête privée</option><option>Autre</option></select></label>
+<label class="f"><span>Date <em>*</em></span><input id="date" type="date" data-k="date"></label>
+<label class="f wide"><span>Intitulé (ex. Mariage de Julie &amp; Marc)</span><input type="text" data-k="titre"></label>
+<label class="f"><span>Nombre d'invités</span><input type="number" min="0" inputmode="numeric" data-k="invites"></label>
+<label class="f"><span>Lieu / salle</span><input type="text" data-k="lieu" autocomplete="off"></label>
+<label class="f"><span>Heure de début</span><input type="time" data-k="heureDebut"></label>
+<label class="f"><span>Heure de fin</span><input type="time" data-k="heureFin"></label>
+<label class="f wide"><span>Adresse du lieu</span><input type="text" data-k="adresseLieu" autocomplete="off"></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><h2>Vos coordonnées</h2></legend>
+<div class="g">
+<label class="f"><span>Prénom <em>*</em></span><input id="prenom" type="text" data-k="client.prenom" autocomplete="given-name"></label>
+<label class="f"><span>Nom <em>*</em></span><input id="nom" type="text" data-k="client.nom" autocomplete="family-name"></label>
+<label class="f"><span>Téléphone</span><input id="tel" type="tel" inputmode="tel" data-k="client.tel" autocomplete="tel"></label>
+<label class="f"><span>E-mail</span><input id="mail" type="email" inputmode="email" data-k="client.email" autocomplete="email"></label>
+<label class="f"><span>Second contact (conjoint·e, organisateur…)</span><input type="text" data-k="contact2.nom"></label>
+<label class="f"><span>Téléphone du second contact</span><input type="tel" inputmode="tel" data-k="contact2.tel"></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><h2>Ambiance musicale</h2></legend>
+<p class="hint">Touchez les styles que vous aimez.</p>
+<div class="chips" data-chips="genres" id="genres"></div>
+<div class="g" style="margin-top:20px">
+<label class="f wide"><span>Autres styles ou précisions</span><input type="text" data-k="genresAutres"></label>
+<label class="f wide"><span>Cocktail / vin d'honneur</span><textarea data-k="ambiance.cocktail"></textarea></label>
+<label class="f wide"><span>Pendant le repas</span><textarea data-k="ambiance.diner"></textarea></label>
+<label class="f wide"><span>Soirée dansante (énergie, progression…)</span><textarea data-k="ambiance.soiree"></textarea></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><h2>Matériel et animations</h2></legend>
+<p class="hint">Ce que vous aimeriez prévoir.</p>
+<div class="chips" data-chips="materiel" id="materiel"></div>
+<p class="hint" style="margin-top:22px">Jeux et animations souhaités</p>
+<div class="chips" data-chips="animationsChoix" id="animations"></div>
+</fieldset>
+
+<fieldset>
+<legend><h2>Moments clés</h2></legend>
+<p class="hint">Entrée des mariés, ouverture de bal, arrivée du gâteau… Indiquez le moment et, si vous le savez, le morceau.</p>
+<div class="tools" style="margin-bottom:14px"><button class="btn" type="button" id="momentsTypes">Ajouter les moments types</button></div>
+<div class="rows" id="r-moments"></div>
+<button class="btn" type="button" data-add="moments">+ Ajouter un moment</button>
+</fieldset>
+
+<fieldset>
+<legend><h2>Morceaux incontournables</h2></legend>
+<div class="rows" id="r-souhaits"></div>
+<button class="btn" type="button" data-add="souhaits">+ Ajouter un morceau</button>
+</fieldset>
+
+<fieldset>
+<legend><h2>Liste rouge</h2></legend>
+<p class="hint">Les morceaux à ne surtout pas passer.</p>
+<div class="rows" id="r-rouge"></div>
+<button class="btn" type="button" data-add="rouge">+ Ajouter un morceau</button>
+</fieldset>
+
+<fieldset>
+<legend><h2>Un dernier mot</h2></legend>
+<label class="f"><span>Budget indicatif, contraintes de la salle, surprises prévues…</span><textarea data-k="notes" style="min-height:130px"></textarea></label>
+</fieldset>
+
+<fieldset>
+<legend><h2>Envoyer ma demande</h2></legend>
+<p class="hint">Votre demande s'ouvre dans votre application e-mail, prête à partir vers DJ PEP'S : vérifiez-la puis touchez « Envoyer ».</p>
+<div class="act">
+<button class="btn f" type="button" id="send">Envoyer par e-mail</button>
+<button class="btn" type="button" id="share" hidden>Partager le fichier</button>
+<button class="btn" type="button" id="dl">Télécharger ma fiche</button>
+</div>
+<p id="err" role="alert"></p>
+<p id="msg" role="status"></p>
+<p class="fine">Vos réponses restent sur votre appareil jusqu'à l'envoi : rien n'est enregistré sur un serveur. Elles servent uniquement à préparer votre devis. Si l'e-mail ne s'ouvre pas, téléchargez la fiche et envoyez-la à <a href="mailto:epsbaptiste@yahoo.fr">epsbaptiste@yahoo.fr</a>.</p>
+</fieldset>
+
+</form>
+</main>
+
+<script>
+const TO='epsbaptiste@yahoo.fr';
+const GENRES=["Années 60-70","Années 80","Années 90","Années 2000","Hits actuels","Variété française","Pop","Rock","Disco / Funk","Soul / Motown","Hip-hop / RnB","Rap français","Électro / House","Dance / Eurodance","Latino / Salsa","Reggaeton","Afro / Amapiano","Zouk / Kompa","Oriental","Reggae / Dancehall","Jazz / Swing","Lounge / Chill","Rock'n'roll / Country","Classique","Musiques du monde"];
+const MATERIEL=["Sono","Lumières / jeux de lumière","Micro sans fil","Machine à fumée","Vidéoprojecteur","Éclairage d'ambiance","Sono cérémonie laïque","Piste de danse lumineuse"];
+const ANIMS=["Blind test","Quiz des mariés","Jeu des chaussures","Lancer du bouquet","Jeu de la jarretière","Chaise musicale","Karaoké","Photobooth","Danse en ligne / Madison","Limbo","Danse des serviettes","Tombola","Chasse au trésor (enfants)","Jeu du téléphone / dédicaces","Défilé surprise","Soirée à thème / déguisée"];
+const MOMENTS={"Mariage":["Entrée des mariés (cérémonie)","Sortie de cérémonie","Entrée en salle","Ouverture de bal / 1ère danse","Arrivée du gâteau","Lancer du bouquet","Dernier morceau"],"Anniversaire":["Arrivée de la personne fêtée","Arrivée du gâteau","Ouverture de la piste","Dernier morceau"],"default":["Arrivée des invités","Ouverture de la piste","Arrivée du gâteau","Dernier morceau"]};
+const LISTS={
+  moments:{cols:[["moment","Moment"],["titre","Titre"],["artiste","Artiste"]],lib:'Moments clés'},
+  souhaits:{cols:[["titre","Titre"],["artiste","Artiste"]],lib:'Morceaux incontournables'},
+  rouge:{cols:[["titre","Titre"],["artiste","Artiste"]],lib:'Liste rouge (à ne pas passer)'}
+};
+const SK='dj-devis-v1',$=s=>document.querySelector(s);
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(typeof a[k]!=='object'||!a[k])a[k]={};a=a[k]});a[ks.pop()]=v};
+let d={type:'Mariage',client:{},contact2:{},ambiance:{},genres:[],materiel:[],animationsChoix:[],moments:[],souhaits:[],rouge:[]};
+try{const s=JSON.parse(localStorage.getItem(SK));if(s&&typeof s==='object')d=Object.assign(d,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){}};
+
+function chips(id,all,key){
+  const box=$('#'+id);
+  box.innerHTML='';
+  all.forEach(v=>{const l=document.createElement('label');l.className='chip';
+    const i=document.createElement('input');i.type='checkbox';i.checked=(d[key]||[]).includes(v);
+    const s=document.createElement('span');s.textContent=v;
+    i.onchange=()=>{const a=d[key]=d[key]||[];const n=a.indexOf(v);if(i.checked&&n<0)a.push(v);if(!i.checked&&n>=0)a.splice(n,1);save()};
+    l.append(i,s);box.append(l)});
+}
+function rows(key){
+  const L=LISTS[key],box=$('#r-'+key);box.innerHTML='';
+  (d[key]||[]).forEach((r,n)=>{
+    const row=document.createElement('div');row.className='row'+(L.cols.length===2?' r2':'');
+    L.cols.forEach(([c,lab])=>{const i=document.createElement('input');i.type='text';i.value=r[c]||'';i.placeholder=lab;i.setAttribute('aria-label',lab);i.oninput=()=>{r[c]=i.value;save()};row.append(i)});
+    const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Supprimer cette ligne');x.onclick=()=>{d[key].splice(n,1);rows(key);save()};
+    row.append(x);box.append(row)});
+}
+document.querySelectorAll('[data-k]').forEach(el=>{
+  const v=getP(d,el.dataset.k);if(v!=null&&v!=='')el.value=v;
+  el.addEventListener('input',()=>{let x=el.value;if(el.type==='number')x=x===''?'':Number(x);setP(d,el.dataset.k,x);el.removeAttribute('aria-invalid');$('#err').textContent='';save()});
+});
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;(d[k]=d[k]||[]).push({});rows(k);save();const ins=document.querySelectorAll('#r-'+k+' .row:last-child input');if(ins[0])ins[0].focus()});
+$('#momentsTypes').onclick=()=>{const list=MOMENTS[d.type]||MOMENTS.default;d.moments=d.moments||[];const have=new Set(d.moments.map(m=>(m.moment||'').toLowerCase()));list.forEach(m=>{if(!have.has(m.toLowerCase()))d.moments.push({moment:m})});rows('moments');save()};
+$('#date').min=new Date().toISOString().slice(0,10);
+chips('genres',GENRES,'genres');chips('materiel',MATERIEL,'materiel');chips('animations',ANIMS,'animationsChoix');
+Object.keys(LISTS).forEach(rows);
+
+const fmtDate=s=>{if(!s)return'à définir';const t=new Date(s+'T12:00:00');return isNaN(t)?s:t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const clean=a=>(a||[]).filter(r=>Object.values(r).some(v=>String(v).trim()));
+function summary(full){
+  const c=d.client||{},L=[];
+  const add=(k,v)=>{if(v!==undefined&&String(v).trim()!=='')L.push(k+' : '+String(v).trim())};
+  L.push('DEMANDE DE DEVIS','');
+  add('Événement',d.type);add('Intitulé',d.titre);add('Date',fmtDate(d.date));add('Invités',d.invites);
+  add('Horaires',[d.heureDebut,d.heureFin].filter(Boolean).join(' – '));add('Lieu',d.lieu);add('Adresse',d.adresseLieu);
+  L.push('','CONTACT');add('Nom',[c.prenom,c.nom].filter(Boolean).join(' '));add('Téléphone',c.tel);add('E-mail',c.email);
+  add('Second contact',[d.contact2?.nom,d.contact2?.tel].filter(Boolean).join(' – '));
+  const mus=[];if(d.genres?.length)mus.push('Styles : '+d.genres.join(', '));
+  [['Autres styles',d.genresAutres],['Cocktail',d.ambiance?.cocktail],['Repas',d.ambiance?.diner],['Soirée',d.ambiance?.soiree]].forEach(([k,v])=>{if(v&&String(v).trim())mus.push(k+' : '+v)});
+  if(mus.length)L.push('','AMBIANCE',...mus);
+  if(d.materiel?.length)L.push('','MATÉRIEL SOUHAITÉ',d.materiel.join(', '));
+  if(d.animationsChoix?.length)L.push('','ANIMATIONS',d.animationsChoix.join(', '));
+  if(full){
+    const m=clean(d.moments);if(m.length)L.push('','MOMENTS CLÉS',...m.map(r=>'- '+[r.moment,r.titre,r.artiste].filter(Boolean).join(' / ')));
+    const s=clean(d.souhaits);if(s.length)L.push('','MORCEAUX INCONTOURNABLES',...s.map(r=>'- '+[r.titre,r.artiste].filter(Boolean).join(' – ')));
+    const r=clean(d.rouge);if(r.length)L.push('','LISTE ROUGE',...r.map(x=>'- '+[x.titre,x.artiste].filter(Boolean).join(' – ')));
+    if(d.notes&&d.notes.trim())L.push('','MESSAGE',d.notes.trim());
+  }
+  return L.join('\r\n');
+}
+function fiche(){
+  const ev=JSON.parse(JSON.stringify(d));
+  ev.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);ev.statut='Prospect';ev.cree=ev.maj=new Date().toISOString();
+  ev.moments=clean(ev.moments);ev.souhaits=clean(ev.souhaits);ev.rouge=clean(ev.rouge);ev.animations=[];
+  return {app:'gestion-evenements-dj',version:1,exporte:new Date().toISOString(),materielPerso:[],animationsPerso:[],events:[ev]};
+}
+const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fileName=()=>'Demande-devis-'+(slug([d.client?.nom,d.client?.prenom].filter(Boolean).join(' '))||'client')+(d.date?'-'+d.date:'')+'.json';
+const blob=()=>new Blob([JSON.stringify(fiche(),null,2)],{type:'application/json'});
+function check(){
+  const e=[];
+  if(!d.date){e.push('la date (ou une date approximative dans le message final)');$('#date').setAttribute('aria-invalid','true')}
+  if(!(d.client?.prenom||'').trim()){e.push('votre prénom');$('#prenom').setAttribute('aria-invalid','true')}
+  if(!(d.client?.nom||'').trim()){e.push('votre nom');$('#nom').setAttribute('aria-invalid','true')}
+  const mail=(d.client?.email||'').trim(),tel=(d.client?.tel||'').trim();
+  if(!mail&&!tel){e.push('un téléphone ou un e-mail');$('#tel').setAttribute('aria-invalid','true');$('#mail').setAttribute('aria-invalid','true')}
+  else if(mail&&!/^\S+@\S+\.\S+$/.test(mail)){e.push('une adresse e-mail valide');$('#mail').setAttribute('aria-invalid','true')}
+  $('#err').textContent=e.length?'Merci d’indiquer : '+e.join(', ')+'.':'';
+  if(e.length){const f=document.querySelector('[aria-invalid="true"]');if(f)f.focus()}
+  return !e.length;
+}
+function download(){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob());a.download=fileName();document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+}
+$('#send').onclick=()=>{
+  $('#msg').textContent='';if(!check())return;
+  const who=[d.client.prenom,d.client.nom].filter(Boolean).join(' ');
+  const subject='Demande de devis – '+d.type+' – '+fmtDate(d.date)+' – '+who;
+  const mk=full=>'mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(summary(full)+'\r\n\r\n'+who);
+  let url=mk(true),short=false;
+  if(url.length>6000){url=mk(false);short=true;download()}
+  location.href=url;
+  $('#msg').textContent=short?'Votre fiche est très complète : l’e-mail contient l’essentiel. Joignez-y le fichier qui vient d’être téléchargé.':'Si votre application e-mail ne s’est pas ouverte, touchez « Télécharger ma fiche » et envoyez le fichier à '+TO+'.';
+};
+$('#dl').onclick=()=>{$('#msg').textContent='';if(!check())return;download();$('#msg').textContent='Fiche téléchargée. Envoyez-la en pièce jointe à '+TO+'.'};
+try{const t=new File(['{}'],'t.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[t]}))$('#share').hidden=false}catch(e){}
+$('#share').onclick=async()=>{
+  $('#msg').textContent='';if(!check())return;
+  try{await navigator.share({files:[new File([blob()],fileName(),{type:'application/json'})],title:'Demande de devis DJ PEP\'S',text:summary(true)});$('#msg').textContent='Choisissez votre messagerie et envoyez-la à '+TO+'.'}
+  catch(e){if(e&&e.name!=='AbortError')$('#msg').textContent='Le partage n’a pas fonctionné : utilisez « Envoyer par e-mail ».'}
+};
+</script>
+</body>
+</html>
