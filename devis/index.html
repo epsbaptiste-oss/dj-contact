@@ -152,7 +152,7 @@ input[aria-invalid="true"]{border-color:var(--err)}
 </div>
 <p id="err" role="alert"></p>
 <p id="msg" role="status"></p>
-<p class="fine">Vos réponses restent sur votre appareil jusqu'à l'envoi : rien n'est enregistré sur un serveur. Elles servent uniquement à préparer votre devis. Si l'e-mail ne s'ouvre pas, téléchargez la fiche et envoyez-la à <a href="mailto:epsbaptiste@yahoo.fr">epsbaptiste@yahoo.fr</a>.</p>
+<p class="fine">Vos réponses restent sur votre appareil jusqu'à l'envoi. En touchant l'un des boutons ci-dessus, vous acceptez que DJ PEP'S enregistre votre demande et vos coordonnées dans son tableau de suivi (hébergé chez Google) afin de préparer votre devis et de vous recontacter. Elles ne sont ni revendues ni utilisées pour autre chose. Pour les consulter ou les faire supprimer, écrivez à <a href="mailto:epsbaptiste@yahoo.fr">epsbaptiste@yahoo.fr</a>. Si l'e-mail ne s'ouvre pas, téléchargez la fiche et envoyez-la à <a href="mailto:epsbaptiste@yahoo.fr">epsbaptiste@yahoo.fr</a>.</p>
 </fieldset>
 
 </form>
@@ -250,8 +250,21 @@ function check(){
 function download(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob());a.download=fileName();document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 }
+const LOG_URL='https://script.google.com/macros/s/AKfycbzF7X_aRL0JkuHdQUmhYDqtF2la9lzy1lUMnGPL8TAEZYmOyCnz6fOOHil5NB2pta3yGQ/exec';let lastLog='';
+function logDevis(){
+  try{
+    if(location.protocol!=='https:')return;
+    const c=d.client||{},c2=d.contact2||{};
+    const p={prenom:c.prenom,nom:c.nom,tel:c.tel,email:c.email,type:d.type,date:d.date,titre:d.titre,invites:d.invites,lieu:d.lieu,adresse:d.adresseLieu,
+      debut:d.heureDebut,fin:d.heureFin,contact2:c2.nom,tel2:c2.tel,genres:(d.genres||[]).join(', '),materiel:(d.materiel||[]).join(', '),
+      animations:(d.animationsChoix||[]).join(', '),notes:d.notes,resume:summary(true).slice(0,4000)};
+    const body=JSON.stringify({devis:p});
+    if(body===lastLog)return;lastLog=body;
+    fetch(LOG_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{});
+  }catch(e){}
+}
 $('#send').onclick=()=>{
-  $('#msg').textContent='';if(!check())return;
+  $('#msg').textContent='';if(!check())return;logDevis();
   const who=[d.client.prenom,d.client.nom].filter(Boolean).join(' ');
   const subject='Demande de devis – '+d.type+' – '+fmtDate(d.date)+' – '+who;
   const mk=full=>'mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(summary(full)+'\r\n\r\n'+who);
@@ -260,10 +273,10 @@ $('#send').onclick=()=>{
   location.href=url;
   $('#msg').textContent=short?'Votre fiche est très complète : l’e-mail contient l’essentiel. Joignez-y le fichier qui vient d’être téléchargé.':'Si votre application e-mail ne s’est pas ouverte, touchez « Télécharger ma fiche » et envoyez le fichier à '+TO+'.';
 };
-$('#dl').onclick=()=>{$('#msg').textContent='';if(!check())return;download();$('#msg').textContent='Fiche téléchargée. Envoyez-la en pièce jointe à '+TO+'.'};
+$('#dl').onclick=()=>{$('#msg').textContent='';if(!check())return;logDevis();download();$('#msg').textContent='Fiche téléchargée. Envoyez-la en pièce jointe à '+TO+'.'};
 try{const t=new File(['{}'],'t.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[t]}))$('#share').hidden=false}catch(e){}
 $('#share').onclick=async()=>{
-  $('#msg').textContent='';if(!check())return;
+  $('#msg').textContent='';if(!check())return;logDevis();
   try{await navigator.share({files:[new File([blob()],fileName(),{type:'application/json'})],title:'Demande de devis DJ PEP\'S',text:summary(true)});$('#msg').textContent='Choisissez votre messagerie et envoyez-la à '+TO+'.'}
   catch(e){if(e&&e.name!=='AbortError')$('#msg').textContent='Le partage n’a pas fonctionné : utilisez « Envoyer par e-mail ».'}
 };
