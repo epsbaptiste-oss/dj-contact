@@ -123,18 +123,14 @@ input[aria-invalid="true"]{border-color:var(--err)}
 <div class="chips" data-chips="animationsChoix" id="animations"></div>
 <div class="rows" id="r-animationsPerso" style="margin-top:14px"></div>
 <button class="btn" type="button" data-add="animationsPerso">+ Ajouter une autre animation</button>
-<p class="sub"><b>Déroulé de la soirée</b> (facultatif)<br>Indiquez dans l’ordre les animations et les moments que vous imaginez, avec l’heure si vous la connaissez (ex. 21h30, ou « après le dessert »).</p>
-<div class="tools" style="margin-bottom:14px"><button class="btn" type="button" id="derouleFromChoix">Y mettre mes animations choisies</button></div>
-<div class="rows" id="r-deroule"></div>
-<button class="btn" type="button" data-add="deroule">+ Ajouter une étape au déroulé</button>
 </fieldset>
 
 <fieldset>
-<legend><h2>Moments clés</h2></legend>
-<p class="hint">Entrée des mariés, ouverture de bal, arrivée du gâteau… Indiquez le moment et, si vous le savez, le morceau.</p>
-<div class="tools" style="margin-bottom:14px"><button class="btn" type="button" id="momentsTypes">Ajouter les moments types</button></div>
-<div class="rows" id="r-moments"></div>
-<button class="btn" type="button" data-add="moments">+ Ajouter un moment</button>
+<legend><h2>Déroulé de la soirée</h2></legend>
+<p class="hint">Animations et moments clés au même endroit : entrée des mariés, ouverture de bal, gâteau, jeux… Indiquez-les dans l’ordre, avec l’heure si vous la connaissez (ex. 21h30 ou « après le dessert ») et, si vous le savez, le morceau.</p>
+<div class="tools" style="margin-bottom:14px"><button class="btn" type="button" id="momentsTypes">Ajouter les moments types</button><button class="btn" type="button" id="derouleFromChoix">Y mettre mes animations choisies</button></div>
+<div class="rows" id="r-deroule"></div>
+<button class="btn" type="button" data-add="deroule">+ Ajouter une étape</button>
 </fieldset>
 
 <fieldset>
@@ -181,8 +177,7 @@ const MOMENTS={"Mariage":["Entrée des mariés (cérémonie)","Sortie de cérém
 const LISTS={
   materielPerso:{cols:[["nom","Matériel souhaité"]],lib:'Autre matériel'},
   animationsPerso:{cols:[["nom","Animation souhaitée"]],lib:'Autres animations'},
-  deroule:{cols:[["heure","Heure"],["anim","Animation ou moment"],["detail","Précisions"]],lib:'Déroulé de la soirée'},
-  moments:{cols:[["moment","Moment"],["titre","Titre"],["artiste","Artiste"]],lib:'Moments clés'},
+  deroule:{cols:[["heure","Heure"],["anim","Animation ou moment"],["detail","Morceau ou précisions"]],lib:'Déroulé de la soirée'},
   souhaits:{cols:[["titre","Titre"],["artiste","Artiste"]],lib:'Morceaux incontournables'},
   rouge:{cols:[["titre","Titre"],["artiste","Artiste"]],lib:'Liste rouge (à ne pas passer)'}
 };
@@ -191,6 +186,7 @@ const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
 const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(typeof a[k]!=='object'||!a[k])a[k]={};a=a[k]});a[ks.pop()]=v};
 let d={type:'Mariage',client:{},contact2:{},ambiance:{},genres:[],materiel:[],animationsChoix:[],materielPerso:[],animationsPerso:[],deroule:[],moments:[],souhaits:[],rouge:[]};
 try{const s=JSON.parse(localStorage.getItem(SK));if(s&&typeof s==='object')d=Object.assign(d,s)}catch(e){}
+if(d.moments&&d.moments.length){d.deroule=d.deroule||[];d.moments.forEach(m=>{if(Object.values(m).some(v=>String(v).trim()))d.deroule.push({anim:m.moment||'',detail:[m.titre,m.artiste].filter(Boolean).join(' – ')})});d.moments=[]}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){}};
 
 function chips(id,all,key){
@@ -215,7 +211,7 @@ document.querySelectorAll('[data-k]').forEach(el=>{
   el.addEventListener('input',()=>{let x=el.value;if(el.type==='number')x=x===''?'':Number(x);setP(d,el.dataset.k,x);el.removeAttribute('aria-invalid');$('#err').textContent='';save()});
 });
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;(d[k]=d[k]||[]).push({});rows(k);save();const ins=document.querySelectorAll('#r-'+k+' .row:last-child input');if(ins[0])ins[0].focus()});
-$('#momentsTypes').onclick=()=>{const list=MOMENTS[d.type]||MOMENTS.default;d.moments=d.moments||[];const have=new Set(d.moments.map(m=>(m.moment||'').toLowerCase()));list.forEach(m=>{if(!have.has(m.toLowerCase()))d.moments.push({moment:m})});rows('moments');save()};
+$('#momentsTypes').onclick=()=>{const list=MOMENTS[d.type]||MOMENTS.default;d.deroule=d.deroule||[];const have=new Set(d.deroule.map(m=>(m.anim||'').toLowerCase()));list.forEach(m=>{if(!have.has(m.toLowerCase()))d.deroule.push({anim:m})});rows('deroule');save()};
 $('#derouleFromChoix').onclick=()=>{d.deroule=d.deroule||[];const have=new Set(d.deroule.map(r=>(r.anim||'').toLowerCase()));(d.animationsChoix||[]).forEach(a=>{if(!have.has(a.toLowerCase()))d.deroule.push({anim:a})});rows('deroule');save()};
 $('#date').min=new Date().toISOString().slice(0,10);
 chips('genres',GENRES,'genres');chips('materiel',MATERIEL,'materiel');chips('animations',ANIMS,'animationsChoix');
@@ -240,8 +236,7 @@ function summary(full){
   if(allMat().length)L.push('','MATÉRIEL SOUHAITÉ',allMat().join(', '));
   if(allAnim().length)L.push('','ANIMATIONS',allAnim().join(', '));
   if(full){
-    const dr=clean(d.deroule);if(dr.length)L.push('','DÉROULÉ SOUHAITÉ DE LA SOIRÉE',...dr.map(r=>'- '+[r.heure,r.anim,r.detail].filter(Boolean).join(' / ')));
-    const m=clean(d.moments);if(m.length)L.push('','MOMENTS CLÉS',...m.map(r=>'- '+[r.moment,r.titre,r.artiste].filter(Boolean).join(' / ')));
+    const dr=clean(d.deroule);if(dr.length)L.push('','DÉROULÉ DE LA SOIRÉE (animations et moments clés)',...dr.map(r=>'- '+[r.heure,r.anim,r.detail].filter(Boolean).join(' / ')));
     const s=clean(d.souhaits);if(s.length)L.push('','MORCEAUX INCONTOURNABLES',...s.map(r=>'- '+[r.titre,r.artiste].filter(Boolean).join(' – ')));
     const r=clean(d.rouge);if(r.length)L.push('','LISTE ROUGE',...r.map(x=>'- '+[x.titre,x.artiste].filter(Boolean).join(' – ')));
     if(d.notes&&d.notes.trim())L.push('','MESSAGE',d.notes.trim());
@@ -251,7 +246,7 @@ function summary(full){
 function fiche(){
   const ev=JSON.parse(JSON.stringify(d));
   ev.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);ev.statut='Prospect';ev.cree=ev.maj=new Date().toISOString();
-  ev.moments=clean(ev.moments);ev.materielPerso=clean(ev.materielPerso);ev.animationsPerso=clean(ev.animationsPerso);ev.deroule=clean(ev.deroule);ev.souhaits=clean(ev.souhaits);ev.rouge=clean(ev.rouge);ev.animations=[];
+  ev.deroule=clean(ev.deroule);ev.moments=ev.deroule.map(r=>({moment:r.anim||'',titre:r.detail||'',artiste:'',heure:r.heure||''}));ev.materielPerso=clean(ev.materielPerso);ev.animationsPerso=clean(ev.animationsPerso);ev.souhaits=clean(ev.souhaits);ev.rouge=clean(ev.rouge);ev.animations=[];
   return {app:'gestion-evenements-dj',version:1,exporte:new Date().toISOString(),materielPerso:[],animationsPerso:[],events:[ev]};
 }
 const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
