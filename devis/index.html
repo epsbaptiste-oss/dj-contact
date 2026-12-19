@@ -210,12 +210,24 @@ function syncAnim(v,on){
   if(!on&&j>=0&&!String(a[j].heure||'').trim()&&!String(a[j].detail||'').trim())a.splice(j,1);
   if(document.getElementById('r-deroule'))rows('deroule');
 }
+const uid=()=>Math.random().toString(36).slice(2,9);
+function syncPerso(r){
+  if(!r.id)r.id=uid();
+  const a=d.deroule=d.deroule||[],t=String(r.nom||'').trim(),j=a.findIndex(x=>x.from===r.id);
+  if(t){if(j<0)a.push({anim:t,from:r.id});else a[j].anim=t}
+  else if(j>=0&&!String(a[j].heure||'').trim()&&!String(a[j].detail||'').trim())a.splice(j,1);
+  if(document.getElementById('r-deroule'))rows('deroule');
+}
+function unsyncPerso(r){
+  const a=d.deroule||[],j=a.findIndex(x=>x.from&&x.from===r.id);
+  if(j>=0&&!String(a[j].heure||'').trim()&&!String(a[j].detail||'').trim())a.splice(j,1);else if(j>=0)delete a[j].from;
+}
 function rows(key){
   const L=LISTS[key],box=$('#r-'+key);box.innerHTML='';
   (d[key]||[]).forEach((r,n)=>{
     const row=document.createElement('div');row.className='row'+(L.cols.length===2?' r2':L.cols.length===1?' r1':key==='deroule'?' rd':'');
-    L.cols.forEach(([c,lab])=>{const i=document.createElement('input');i.type='text';i.value=r[c]||'';i.placeholder=lab;i.setAttribute('aria-label',lab);i.oninput=()=>{r[c]=i.value;save()};row.append(i)});
-    const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Supprimer cette ligne');x.onclick=()=>{d[key].splice(n,1);rows(key);save()};
+    L.cols.forEach(([c,lab])=>{const i=document.createElement('input');i.type='text';i.value=r[c]||'';i.placeholder=lab;i.setAttribute('aria-label',lab);i.oninput=()=>{r[c]=i.value;if(key==='animationsPerso')syncPerso(r);save()};row.append(i)});
+    const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Supprimer cette ligne');x.onclick=()=>{if(key==='animationsPerso')unsyncPerso(r);d[key].splice(n,1);rows(key);if(key==='animationsPerso'&&document.getElementById('r-deroule'))rows('deroule');save()};
     if(key==='deroule'){
       const mv=document.createElement('div');mv.className='mv';
       const mk=(t,lab,dis,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',lab);b.disabled=dis;b.onclick=fn;return b};
@@ -233,6 +245,7 @@ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.data
 $('#momentsTypes').onclick=()=>{const list=MOMENTS[d.type]||MOMENTS.default;d.deroule=d.deroule||[];const have=new Set(d.deroule.map(m=>(m.anim||'').toLowerCase()));list.forEach(m=>{if(!have.has(m.toLowerCase()))d.deroule.push({anim:m})});rows('deroule');save()};
 $('#date').min=new Date().toISOString().slice(0,10);
 (d.animationsChoix||[]).forEach(v=>{d.deroule=d.deroule||[];if(!d.deroule.some(r=>(r.anim||'').toLowerCase()===v.toLowerCase()))d.deroule.push({anim:v})});
+(d.animationsPerso||[]).forEach(r=>{if(String(r.nom||'').trim()){if(!r.id)r.id=uid();if(!(d.deroule=d.deroule||[]).some(x=>x.from===r.id))d.deroule.push({anim:String(r.nom).trim(),from:r.id})}});
 chips('genres',GENRES,'genres');chips('materiel',MATERIEL,'materiel');chips('animations',ANIMS,'animationsChoix');
 Object.keys(LISTS).forEach(rows);
 
