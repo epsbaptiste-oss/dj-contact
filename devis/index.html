@@ -134,7 +134,7 @@ input[aria-invalid="true"]{border-color:var(--err)}
 <fieldset>
 <legend><h2>Déroulé de la soirée</h2></legend>
 <p class="hint">Entrée des mariés, ouverture de bal, gâteau, jeux… Indiquez-les dans l’ordre, avec l’heure si vous la connaissez (ex. 21h30 ou « après le dessert ») et, si vous le savez, le morceau.</p>
-<div class="tools" style="margin-bottom:14px"><button class="btn" type="button" id="momentsTypes">Ajouter les moments types</button><button class="btn" type="button" id="derouleFromChoix">Y mettre mes animations choisies</button></div>
+<div class="tools" style="margin-bottom:14px"><button class="btn" type="button" id="momentsTypes">Ajouter les moments types</button></div>
 <div class="rows" id="r-deroule"></div>
 <button class="btn" type="button" data-add="deroule">+ Ajouter une étape</button>
 </fieldset>
@@ -201,8 +201,14 @@ function chips(id,all,key){
   all.forEach(v=>{const l=document.createElement('label');l.className='chip';
     const i=document.createElement('input');i.type='checkbox';i.checked=(d[key]||[]).includes(v);
     const s=document.createElement('span');s.textContent=v;
-    i.onchange=()=>{const a=d[key]=d[key]||[];const n=a.indexOf(v);if(i.checked&&n<0)a.push(v);if(!i.checked&&n>=0)a.splice(n,1);save()};
+    i.onchange=()=>{const a=d[key]=d[key]||[];const n=a.indexOf(v);if(i.checked&&n<0)a.push(v);if(!i.checked&&n>=0)a.splice(n,1);if(key==='animationsChoix')syncAnim(v,i.checked);save()};
     l.append(i,s);box.append(l)});
+}
+function syncAnim(v,on){
+  const a=d.deroule=d.deroule||[],low=v.toLowerCase(),j=a.findIndex(r=>(r.anim||'').toLowerCase()===low);
+  if(on&&j<0)a.push({anim:v});
+  if(!on&&j>=0&&!String(a[j].heure||'').trim()&&!String(a[j].detail||'').trim())a.splice(j,1);
+  if(document.getElementById('r-deroule'))rows('deroule');
 }
 function rows(key){
   const L=LISTS[key],box=$('#r-'+key);box.innerHTML='';
@@ -225,8 +231,8 @@ document.querySelectorAll('[data-k]').forEach(el=>{
 });
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;(d[k]=d[k]||[]).push({});rows(k);save();const ins=document.querySelectorAll('#r-'+k+' .row:last-child input');if(ins[0])ins[0].focus()});
 $('#momentsTypes').onclick=()=>{const list=MOMENTS[d.type]||MOMENTS.default;d.deroule=d.deroule||[];const have=new Set(d.deroule.map(m=>(m.anim||'').toLowerCase()));list.forEach(m=>{if(!have.has(m.toLowerCase()))d.deroule.push({anim:m})});rows('deroule');save()};
-$('#derouleFromChoix').onclick=()=>{d.deroule=d.deroule||[];const have=new Set(d.deroule.map(r=>(r.anim||'').toLowerCase()));(d.animationsChoix||[]).forEach(a=>{if(!have.has(a.toLowerCase()))d.deroule.push({anim:a})});rows('deroule');save()};
 $('#date').min=new Date().toISOString().slice(0,10);
+(d.animationsChoix||[]).forEach(v=>{d.deroule=d.deroule||[];if(!d.deroule.some(r=>(r.anim||'').toLowerCase()===v.toLowerCase()))d.deroule.push({anim:v})});
 chips('genres',GENRES,'genres');chips('materiel',MATERIEL,'materiel');chips('animations',ANIMS,'animationsChoix');
 Object.keys(LISTS).forEach(rows);
 
