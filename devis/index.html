@@ -41,6 +41,9 @@ input[aria-invalid="true"]{border-color:var(--err)}
 .rows{display:grid;gap:10px;margin-bottom:12px}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:8px}
 .row.r2{grid-template-columns:repeat(2,minmax(0,1fr)) 44px}
+.row.r1{grid-template-columns:minmax(0,1fr) 44px}
+.row.rd{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr) 44px}
+.sub{color:var(--mute);font-size:14px;margin:26px 0 10px}
 .row button{min-height:50px;background:none;border:1px solid var(--line2);color:var(--mute);cursor:pointer;font-size:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:600 13px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid #3A3A3E;color:var(--ink);background:none;cursor:pointer;text-decoration:none}
 .btn.f{background:var(--acc);border-color:var(--acc);color:#0B0B0C}
@@ -52,7 +55,8 @@ input[aria-invalid="true"]{border-color:var(--err)}
 .fine{color:var(--dim);font-size:13px;margin-top:28px}
 @media (max-width:560px){
   .g{grid-template-columns:1fr}
-  .row,.row.r2{grid-template-columns:1fr 44px}
+  .row,.row.r2,.row.rd{grid-template-columns:1fr 44px}
+  .row.r1 button{grid-row:1}
   .row input{grid-column:1}
   .row button{grid-column:2;grid-row:1/span 3}
   .row.r2 button{grid-row:1/span 2}
@@ -112,8 +116,16 @@ input[aria-invalid="true"]{border-color:var(--err)}
 <legend><h2>Matériel et animations</h2></legend>
 <p class="hint">Ce que vous aimeriez prévoir.</p>
 <div class="chips" data-chips="materiel" id="materiel"></div>
-<p class="hint" style="margin-top:22px">Jeux et animations souhaités</p>
+<div class="rows" id="r-materielPerso" style="margin-top:14px"></div>
+<button class="btn" type="button" data-add="materielPerso">+ Ajouter un autre matériel</button>
+<p class="hint" style="margin-top:30px">Jeux et animations souhaités</p>
 <div class="chips" data-chips="animationsChoix" id="animations"></div>
+<div class="rows" id="r-animationsPerso" style="margin-top:14px"></div>
+<button class="btn" type="button" data-add="animationsPerso">+ Ajouter une autre animation</button>
+<p class="sub"><b>Déroulé de la soirée</b> (facultatif)<br>Indiquez dans l’ordre les animations et les moments que vous imaginez, avec l’heure si vous la connaissez (ex. 21h30, ou « après le dessert »).</p>
+<div class="tools" style="margin-bottom:14px"><button class="btn" type="button" id="derouleFromChoix">Y mettre mes animations choisies</button></div>
+<div class="rows" id="r-deroule"></div>
+<button class="btn" type="button" data-add="deroule">+ Ajouter une étape au déroulé</button>
 </fieldset>
 
 <fieldset>
@@ -166,6 +178,9 @@ const MATERIEL=["Sono","Lumières / jeux de lumière","Micro sans fil","Machine 
 const ANIMS=["Blind test","Quiz des mariés","Jeu des chaussures","Lancer du bouquet","Jeu de la jarretière","Chaise musicale","Karaoké","Photobooth","Danse en ligne / Madison","Limbo","Danse des serviettes","Tombola","Chasse au trésor (enfants)","Jeu du téléphone / dédicaces","Défilé surprise","Soirée à thème / déguisée"];
 const MOMENTS={"Mariage":["Entrée des mariés (cérémonie)","Sortie de cérémonie","Entrée en salle","Ouverture de bal / 1ère danse","Arrivée du gâteau","Lancer du bouquet","Dernier morceau"],"Anniversaire":["Arrivée de la personne fêtée","Arrivée du gâteau","Ouverture de la piste","Dernier morceau"],"default":["Arrivée des invités","Ouverture de la piste","Arrivée du gâteau","Dernier morceau"]};
 const LISTS={
+  materielPerso:{cols:[["nom","Matériel souhaité"]],lib:'Autre matériel'},
+  animationsPerso:{cols:[["nom","Animation souhaitée"]],lib:'Autres animations'},
+  deroule:{cols:[["heure","Heure"],["anim","Animation ou moment"],["detail","Précisions"]],lib:'Déroulé de la soirée'},
   moments:{cols:[["moment","Moment"],["titre","Titre"],["artiste","Artiste"]],lib:'Moments clés'},
   souhaits:{cols:[["titre","Titre"],["artiste","Artiste"]],lib:'Morceaux incontournables'},
   rouge:{cols:[["titre","Titre"],["artiste","Artiste"]],lib:'Liste rouge (à ne pas passer)'}
@@ -173,7 +188,7 @@ const LISTS={
 const SK='dj-devis-v1',$=s=>document.querySelector(s);
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
 const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(typeof a[k]!=='object'||!a[k])a[k]={};a=a[k]});a[ks.pop()]=v};
-let d={type:'Mariage',client:{},contact2:{},ambiance:{},genres:[],materiel:[],animationsChoix:[],moments:[],souhaits:[],rouge:[]};
+let d={type:'Mariage',client:{},contact2:{},ambiance:{},genres:[],materiel:[],animationsChoix:[],materielPerso:[],animationsPerso:[],deroule:[],moments:[],souhaits:[],rouge:[]};
 try{const s=JSON.parse(localStorage.getItem(SK));if(s&&typeof s==='object')d=Object.assign(d,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){}};
 
@@ -189,7 +204,7 @@ function chips(id,all,key){
 function rows(key){
   const L=LISTS[key],box=$('#r-'+key);box.innerHTML='';
   (d[key]||[]).forEach((r,n)=>{
-    const row=document.createElement('div');row.className='row'+(L.cols.length===2?' r2':'');
+    const row=document.createElement('div');row.className='row'+(L.cols.length===2?' r2':L.cols.length===1?' r1':key==='deroule'?' rd':'');
     L.cols.forEach(([c,lab])=>{const i=document.createElement('input');i.type='text';i.value=r[c]||'';i.placeholder=lab;i.setAttribute('aria-label',lab);i.oninput=()=>{r[c]=i.value;save()};row.append(i)});
     const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Supprimer cette ligne');x.onclick=()=>{d[key].splice(n,1);rows(key);save()};
     row.append(x);box.append(row)});
@@ -200,12 +215,16 @@ document.querySelectorAll('[data-k]').forEach(el=>{
 });
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;(d[k]=d[k]||[]).push({});rows(k);save();const ins=document.querySelectorAll('#r-'+k+' .row:last-child input');if(ins[0])ins[0].focus()});
 $('#momentsTypes').onclick=()=>{const list=MOMENTS[d.type]||MOMENTS.default;d.moments=d.moments||[];const have=new Set(d.moments.map(m=>(m.moment||'').toLowerCase()));list.forEach(m=>{if(!have.has(m.toLowerCase()))d.moments.push({moment:m})});rows('moments');save()};
+$('#derouleFromChoix').onclick=()=>{d.deroule=d.deroule||[];const have=new Set(d.deroule.map(r=>(r.anim||'').toLowerCase()));(d.animationsChoix||[]).forEach(a=>{if(!have.has(a.toLowerCase()))d.deroule.push({anim:a})});rows('deroule');save()};
 $('#date').min=new Date().toISOString().slice(0,10);
 chips('genres',GENRES,'genres');chips('materiel',MATERIEL,'materiel');chips('animations',ANIMS,'animationsChoix');
 Object.keys(LISTS).forEach(rows);
 
 const fmtDate=s=>{if(!s)return'à définir';const t=new Date(s+'T12:00:00');return isNaN(t)?s:t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const clean=a=>(a||[]).filter(r=>Object.values(r).some(v=>String(v).trim()));
+const perso=k=>clean(d[k]).map(r=>String(r.nom||'').trim()).filter(Boolean);
+const allMat=()=>[...(d.materiel||[]),...perso('materielPerso')];
+const allAnim=()=>[...(d.animationsChoix||[]),...perso('animationsPerso')];
 function summary(full){
   const c=d.client||{},L=[];
   const add=(k,v)=>{if(v!==undefined&&String(v).trim()!=='')L.push(k+' : '+String(v).trim())};
@@ -217,9 +236,10 @@ function summary(full){
   const mus=[];if(d.genres?.length)mus.push('Styles : '+d.genres.join(', '));
   [['Autres styles',d.genresAutres],['Cocktail',d.ambiance?.cocktail],['Repas',d.ambiance?.diner],['Soirée',d.ambiance?.soiree]].forEach(([k,v])=>{if(v&&String(v).trim())mus.push(k+' : '+v)});
   if(mus.length)L.push('','AMBIANCE',...mus);
-  if(d.materiel?.length)L.push('','MATÉRIEL SOUHAITÉ',d.materiel.join(', '));
-  if(d.animationsChoix?.length)L.push('','ANIMATIONS',d.animationsChoix.join(', '));
+  if(allMat().length)L.push('','MATÉRIEL SOUHAITÉ',allMat().join(', '));
+  if(allAnim().length)L.push('','ANIMATIONS',allAnim().join(', '));
   if(full){
+    const dr=clean(d.deroule);if(dr.length)L.push('','DÉROULÉ SOUHAITÉ DE LA SOIRÉE',...dr.map(r=>'- '+[r.heure,r.anim,r.detail].filter(Boolean).join(' / ')));
     const m=clean(d.moments);if(m.length)L.push('','MOMENTS CLÉS',...m.map(r=>'- '+[r.moment,r.titre,r.artiste].filter(Boolean).join(' / ')));
     const s=clean(d.souhaits);if(s.length)L.push('','MORCEAUX INCONTOURNABLES',...s.map(r=>'- '+[r.titre,r.artiste].filter(Boolean).join(' – ')));
     const r=clean(d.rouge);if(r.length)L.push('','LISTE ROUGE',...r.map(x=>'- '+[x.titre,x.artiste].filter(Boolean).join(' – ')));
@@ -230,7 +250,7 @@ function summary(full){
 function fiche(){
   const ev=JSON.parse(JSON.stringify(d));
   ev.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);ev.statut='Prospect';ev.cree=ev.maj=new Date().toISOString();
-  ev.moments=clean(ev.moments);ev.souhaits=clean(ev.souhaits);ev.rouge=clean(ev.rouge);ev.animations=[];
+  ev.moments=clean(ev.moments);ev.materielPerso=clean(ev.materielPerso);ev.animationsPerso=clean(ev.animationsPerso);ev.deroule=clean(ev.deroule);ev.souhaits=clean(ev.souhaits);ev.rouge=clean(ev.rouge);ev.animations=[];
   return {app:'gestion-evenements-dj',version:1,exporte:new Date().toISOString(),materielPerso:[],animationsPerso:[],events:[ev]};
 }
 const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -257,8 +277,8 @@ function logDevis(){
     if(location.protocol!=='https:')return;
     const c=d.client||{},c2=d.contact2||{};
     const p={prenom:c.prenom,nom:c.nom,tel:c.tel,email:c.email,type:d.type,date:d.date,titre:d.titre,invites:d.invites,lieu:d.lieu,adresse:d.adresseLieu,
-      debut:d.heureDebut,fin:d.heureFin,contact2:c2.nom,tel2:c2.tel,genres:(d.genres||[]).join(', '),materiel:(d.materiel||[]).join(', '),
-      animations:(d.animationsChoix||[]).join(', '),notes:d.notes,resume:summary(true).slice(0,4000)};
+      debut:d.heureDebut,fin:d.heureFin,contact2:c2.nom,tel2:c2.tel,genres:(d.genres||[]).join(', '),materiel:allMat().join(', '),
+      animations:allAnim().join(', '),notes:d.notes,resume:summary(true).slice(0,4000)};
     const body=JSON.stringify({devis:p});
     if(body===lastLog)return;lastLog=body;
     fetch(LOG_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{});
