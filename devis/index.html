@@ -42,7 +42,10 @@ input[aria-invalid="true"]{border-color:var(--err)}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:8px}
 .row.r2{grid-template-columns:repeat(2,minmax(0,1fr)) 44px}
 .row.r1{grid-template-columns:minmax(0,1fr) 44px}
-.row.rd{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr) 44px}
+.row.rd{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr) auto}
+.mv{display:flex;gap:4px}
+.mv button{width:44px;padding:0}
+.mv button:disabled{opacity:.3;cursor:default}
 .sub{color:var(--mute);font-size:14px;margin:26px 0 10px}
 .row button{min-height:50px;background:none;border:1px solid var(--line2);color:var(--mute);cursor:pointer;font-size:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:600 13px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid #3A3A3E;color:var(--ink);background:none;cursor:pointer;text-decoration:none}
@@ -55,7 +58,10 @@ input[aria-invalid="true"]{border-color:var(--err)}
 .fine{color:var(--dim);font-size:13px;margin-top:28px}
 @media (max-width:560px){
   .g{grid-template-columns:1fr}
-  .row,.row.r2,.row.rd{grid-template-columns:1fr 44px}
+  .row,.row.r2{grid-template-columns:1fr 44px}
+  .row.rd{grid-template-columns:1fr auto}
+  .row.rd .mv{grid-column:2;grid-row:1/span 3;flex-direction:column}
+  .row.rd{padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--line2)}
   .row.r1 button{grid-row:1}
   .row input{grid-column:1}
   .row button{grid-column:2;grid-row:1/span 3}
@@ -204,7 +210,14 @@ function rows(key){
     const row=document.createElement('div');row.className='row'+(L.cols.length===2?' r2':L.cols.length===1?' r1':key==='deroule'?' rd':'');
     L.cols.forEach(([c,lab])=>{const i=document.createElement('input');i.type='text';i.value=r[c]||'';i.placeholder=lab;i.setAttribute('aria-label',lab);i.oninput=()=>{r[c]=i.value;save()};row.append(i)});
     const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Supprimer cette ligne');x.onclick=()=>{d[key].splice(n,1);rows(key);save()};
-    row.append(x);box.append(row)});
+    if(key==='deroule'){
+      const mv=document.createElement('div');mv.className='mv';
+      const mk=(t,lab,dis,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',lab);b.disabled=dis;b.onclick=fn;return b};
+      const move=k=>{const a=d[key],j=n+k;if(j<0||j>=a.length)return;[a[n],a[j]]=[a[j],a[n]];rows(key);save();const t=document.querySelectorAll('#r-'+key+' .row')[j];if(t)t.scrollIntoView({block:'nearest'})};
+      mv.append(mk('▲','Monter cette étape',n===0,()=>move(-1)),mk('▼','Descendre cette étape',n===(d[key].length-1),()=>move(1)),x);
+      row.append(mv);
+    }else row.append(x);
+    box.append(row)});
 }
 document.querySelectorAll('[data-k]').forEach(el=>{
   const v=getP(d,el.dataset.k);if(v!=null&&v!=='')el.value=v;
