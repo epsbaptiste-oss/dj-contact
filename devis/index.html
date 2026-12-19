@@ -175,7 +175,7 @@ input[aria-invalid="true"]{border-color:var(--err)}
 <script>
 const TO='epsbaptiste@yahoo.fr';
 const GENRES=["Années 60-70","Années 80","Années 90","Années 2000","Hits actuels","Variété française","Pop","Rock","Disco / Funk","Soul / Motown","Hip-hop / RnB","Rap français","Électro / House","Dance / Eurodance","Latino / Salsa","Reggaeton","Afro / Amapiano","Zouk / Kompa","Oriental","Reggae / Dancehall","Jazz / Swing","Lounge / Chill","Rock'n'roll / Country","Classique","Musiques du monde"];
-const MATERIEL=["Sono","Lumières / jeux de lumière","Micro sans fil","Machine à fumée","Vidéoprojecteur","Éclairage d'ambiance","Sono cérémonie laïque","Piste de danse lumineuse"];
+const MATERIEL=["Sono","Lumières / jeux de lumière","Micro sans fil","Machine à fumée","Piste de danse lumineuse"];
 const ANIMS=["Blind test","Quiz des mariés","Jeu des chaussures","Lancer du bouquet","Jeu de la jarretière","Chaise musicale","Karaoké","Photobooth","Danse en ligne / Madison","Limbo","Danse des serviettes","Tombola","Chasse au trésor (enfants)","Jeu du téléphone / dédicaces","Défilé surprise","Soirée à thème / déguisée"];
 const MOMENTS={"Mariage":["Entrée des mariés (cérémonie)","Sortie de cérémonie","Entrée en salle","Ouverture de bal / 1ère danse","Arrivée du gâteau","Lancer du bouquet","Dernier morceau"],"Anniversaire":["Arrivée de la personne fêtée","Arrivée du gâteau","Ouverture de la piste","Dernier morceau"],"default":["Arrivée des invités","Ouverture de la piste","Arrivée du gâteau","Dernier morceau"]};
 const LISTS={
@@ -224,7 +224,7 @@ Object.keys(LISTS).forEach(rows);
 const fmtDate=s=>{if(!s)return'à définir';const t=new Date(s+'T12:00:00');return isNaN(t)?s:t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const clean=a=>(a||[]).filter(r=>Object.values(r).some(v=>String(v).trim()));
 const perso=k=>clean(d[k]).map(r=>String(r.nom||'').trim()).filter(Boolean);
-const allMat=()=>[...(d.materiel||[]),...perso('materielPerso')];
+const allMat=()=>[...(d.materiel||[]).filter(x=>MATERIEL.includes(x)),...perso('materielPerso')];
 const allAnim=()=>[...(d.animationsChoix||[]),...perso('animationsPerso')];
 function summary(full){
   const c=d.client||{},L=[];
